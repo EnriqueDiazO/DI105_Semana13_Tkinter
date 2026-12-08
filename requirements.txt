@@ -1,0 +1,2 @@
+# Punto único de instalación para el laboratorio y los cuadernos.
+-r 02_CODIGO/requirements-notebooks.txt

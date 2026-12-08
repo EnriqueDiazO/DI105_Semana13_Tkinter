@@ -1,0 +1,386 @@
+1
+00:00:00,360 --> 00:00:03,720
+En PLN, elige Siguiente token y generación.
+
+2
+00:00:03,963 --> 00:00:08,173
+Selecciona MiniGPT entrenado y carga la célula.
+
+3
+00:00:08,429 --> 00:00:11,389
+Máx. nuevos aparece sólo en esta tarea.
+
+4
+00:00:11,650 --> 00:00:14,930
+Admite enteros de uno a doce y empieza en seis.
+
+5
+00:00:15,214 --> 00:00:17,554
+Con uno, recibe es el primer término.
+
+6
+00:00:17,798 --> 00:00:19,218
+La parada dice límite.
+
+7
+00:00:19,494 --> 00:00:24,024
+El control no altera los pesos ni las dieciocho posiciones
+que caben en un paso.
+
+8
+00:00:25,070 --> 00:00:29,380
+Sin cambiar prefijo ni modelo, sube Máx. nuevos a seis.
+
+9
+00:00:29,638 --> 00:00:32,828
+Los cinco candidatos del primer paso no cambian.
+
+10
+00:00:33,112 --> 00:00:36,752
+Recibe tiene masa cero punto tres nueve ocho cinco.
+
+11
+00:00:37,010 --> 00:00:40,340
+Después de elegirlo se vuelve a pasar el prefijo ampliado.
+
+12
+00:00:40,613 --> 00:00:42,983
+Se genera luz y luego fin de secuencia.
+
+13
+00:00:43,257 --> 00:00:45,717
+El modelo no tiene que usar todo el límite.
+
+14
+00:00:47,437 --> 00:00:50,057
+Cambia sólo a MiniGPT sin entrenar.
+
+15
+00:00:50,340 --> 00:00:56,970
+Mismo vocabulario, arquitectura y semilla fija de
+inicialización, pero no se aplican los pesos aprendidos.
+
+16
+00:00:57,225 --> 00:01:02,255
+En esta comparación el mayor candidato es fin de secuencia
+y no se añade palabra.
+
+17
+00:01:02,539 --> 00:01:05,109
+No es otro modo de búsqueda ni otra tarea.
+
+18
+00:01:05,392 --> 00:01:08,012
+La puntuación aleatoria también se normaliza.
+
+19
+00:01:09,037 --> 00:01:14,517
+Recupera el modelo entrenado y coloca el prefijo largo que
+termina en la célula.
+
+20
+00:01:14,758 --> 00:01:20,528
+Se antepone el marcador de inicio y luego se conservan las
+últimas dieciocho posiciones.
+
+21
+00:01:20,787 --> 00:01:23,427
+Descartadas por la izquierda indica tres.
+
+22
+00:01:23,711 --> 00:01:27,011
+Varias palabras conservadas están fuera de vocabulario.
+
+23
+00:01:27,294 --> 00:01:31,514
+Aquí son ocho ocurrencias, no ocho tipos necesariamente
+distintos.
+
+24
+00:01:31,769 --> 00:01:34,429
+Máx. nuevos no cambia el recorte.
+
+25
+00:01:35,470 --> 00:01:39,020
+Selecciona una y desconocida en Tokenización y embeddings.
+
+26
+00:01:39,284 --> 00:01:41,934
+El identificador uno selecciona su fila de e.
+
+27
+00:01:42,193 --> 00:01:47,143
+Debajo están el vector posicional pe y la suma e más pe
+para el bloque inicial.
+
+28
+00:01:47,427 --> 00:01:50,317
+El índice de posición se renumera después del recorte.
+
+29
+00:01:50,595 --> 00:01:53,965
+Otro desconocido consulta e uno pero suma otra posición.
+
+30
+00:01:54,201 --> 00:01:57,831
+No hay un control para editar tabla, rango o tokenizador.
+
+31
+00:01:58,837 --> 00:02:00,967
+Abre Generación, pestaña superior.
+
+32
+00:02:01,250 --> 00:02:03,260
+El campo trae la célula.
+
+33
+00:02:03,543 --> 00:02:10,403
+Inspeccionar prefijo carga el checkpoint entrenado si aún
+no está en memoria y calcula una pasada sin gradientes.
+
+34
+00:02:10,654 --> 00:02:11,684
+Espera en el pie.
+
+35
+00:02:11,939 --> 00:02:14,909
+La ficha muestra revisión, huella e identificadores.
+
+36
+00:02:15,162 --> 00:02:20,002
+Inspeccionar no agrega palabras y no usa el selector
+aleatorio de PLN.
+
+37
+00:02:20,275 --> 00:02:23,705
+Cancelar durante el cálculo evita publicar una traza
+nueva.
+
+38
+00:02:24,737 --> 00:02:29,157
+Con la traza cargada, Capa admite una o dos y Cabeza, una
+a tres.
+
+39
+00:02:29,440 --> 00:02:32,150
+Consulta elige una posición existente.
+
+40
+00:02:32,419 --> 00:02:35,549
+Pongo capa dos, cabeza tres, consulta dos.
+
+41
+00:02:35,833 --> 00:02:39,253
+En A y conexiones, la fila seleccionada suma uno.
+
+42
+00:02:39,536 --> 00:02:41,736
+El ancho de cada conexión es su peso.
+
+43
+00:02:41,968 --> 00:02:44,988
+Cada fila causal excluye posiciones futuras.
+
+44
+00:02:45,254 --> 00:02:51,604
+Los selectores cambian qué se inspecciona de la misma
+pasada, no vuelven a entrenar ni cambian candidatos.
+
+45
+00:02:52,637 --> 00:02:57,487
+S y máscara muestra el producto escalado y la máscara de
+la misma ventana.
+
+46
+00:02:57,770 --> 00:03:02,090
+El menos infinito de la máscara indica qué se excluye
+antes de normalizar.
+
+47
+00:03:02,363 --> 00:03:06,283
+Consulta desplaza la ventana si hay más de cinco
+posiciones.
+
+48
+00:03:06,567 --> 00:03:10,547
+Una puntuación ese alta no es suficiente si su clave queda
+bloqueada.
+
+49
+00:03:11,537 --> 00:03:18,657
+En Cu, ka, ve, cada fila es una posición y cada columna
+una de ocho características de esta cabeza.
+
+50
+00:03:18,916 --> 00:03:24,256
+Cu puntúa claves, ka permite ser puntuada y ve aporta
+contenido a la mezcla.
+
+51
+00:03:24,520 --> 00:03:28,550
+Si queda fuera una matriz, desplaza horizontalmente la
+ficha.
+
+52
+00:03:28,829 --> 00:03:33,959
+Las matrices salen de la pasada entrenada, no de las
+entradas del editor matemático.
+
+53
+00:03:35,003 --> 00:03:38,293
+Salida zeta contiene la mezcla de valores por consulta.
+
+54
+00:03:38,575 --> 00:03:40,045
+Observa el ancho ocho.
+
+55
+00:03:40,290 --> 00:03:43,010
+El resultado no es un token ni un logit.
+
+56
+00:03:43,251 --> 00:03:47,031
+Más adelante se concatena con otras cabezas y se proyecta.
+
+57
+00:03:47,315 --> 00:03:51,905
+El panel de ocho columnas permanece deshabilitado hasta
+seleccionar Proyección cu.
+
+58
+00:03:52,893 --> 00:03:58,393
+En Proyección cu, Panel ocho columnas recorre los
+veinticuatro rasgos de entrada en tres grupos.
+
+59
+00:03:58,668 --> 00:04:00,608
+Cambia a dos y luego a tres.
+
+60
+00:04:00,891 --> 00:04:03,151
+Selecciona una celda de W_Q.
+
+61
+00:04:03,419 --> 00:04:06,449
+El detalle muestra su producto con la entrada normalizada.
+
+62
+00:04:06,715 --> 00:04:11,825
+Suma los tres subtotales y el sesgo para obtener una
+característica de la consulta.
+
+63
+00:04:12,098 --> 00:04:14,028
+Los paneles no cambian la matriz.
+
+64
+00:04:15,050 --> 00:04:19,580
+En Productos cu punto ka, se descompone cada pareja en
+ocho productos.
+
+65
+00:04:19,863 --> 00:04:22,483
+La suma de cada fila se divide por raíz de ocho.
+
+66
+00:04:22,767 --> 00:04:27,887
+Sigue la última línea para reconocer ese, antes de la
+máscara y la normalización.
+
+67
+00:04:28,116 --> 00:04:31,456
+No interpretes un término individual como un peso.
+
+68
+00:04:32,437 --> 00:04:36,507
+Mezcla a ve muestra productos de cada peso por
+características del valor.
+
+69
+00:04:36,790 --> 00:04:40,380
+Sumar por columna produce la coordenada correspondiente de
+zeta.
+
+70
+00:04:40,663 --> 00:04:45,713
+Ahora la agregación es sobre claves, no sobre los ocho
+rasgos de una única pareja.
+
+71
+00:04:46,737 --> 00:04:51,567
+Logits y candidatos ordena todo el vocabulario para la
+última posición.
+
+72
+00:04:51,850 --> 00:04:57,910
+Recibe encabeza la masa tras aplicar softmax y excluir
+relleno, desconocido e inicio.
+
+73
+00:04:58,193 --> 00:05:03,293
+La barra revela los candidatos con probabilidad cero y
+logits sin filtrar finitos.
+
+74
+00:05:03,546 --> 00:05:04,936
+Fin sí es elegible.
+
+75
+00:05:05,182 --> 00:05:13,622
+Aunque hayas cambiado capa, cabeza o consulta, esta lista
+viene de toda la red y sigue usando la última posición.
+
+76
+00:05:14,627 --> 00:05:20,777
+En el campo de Generación cambia a el telescopio e
+inspecciona para obtener otros identificadores.
+
+77
+00:05:21,029 --> 00:05:26,529
+Generar en PLN lleva esa entrada a la tarea
+correspondiente con el modelo entrenado.
+
+78
+00:05:26,813 --> 00:05:28,923
+El atajo no ejecuta la continuación.
+
+79
+00:05:29,168 --> 00:05:33,888
+En Aplicaciones sigue disponible Ejecutar, que ahora usará
+el texto trasladado.
+
+80
+00:05:34,172 --> 00:05:38,102
+Mismas palabras candidatas no significan mismas
+probabilidades.
+
+81
+00:05:40,470 --> 00:05:43,070
+Esta terminal lee el registro original.
+
+82
+00:05:43,325 --> 00:05:45,505
+No es otra pantalla de la aplicación.
+
+83
+00:05:45,788 --> 00:05:52,802
+El entrenamiento desplazó el objetivo un token, enmascaró
+el relleno para la pérdida y eligió la época treinta por
+
+84
+00:05:52,802 --> 00:05:53,478
+validación.
+
+85
+00:05:53,717 --> 00:05:57,637
+En prueba, once de veintiún objetivos fueron máximos
+correctos.
+
+86
+00:05:57,900 --> 00:06:05,050
+Es una medición sobre cuatro frases, no la probabilidad de
+recibe ni una estimación de comprensión general.
+
+87
+00:06:05,306 --> 00:06:08,616
+El capítulo seis explica cómo repetir la evaluación.

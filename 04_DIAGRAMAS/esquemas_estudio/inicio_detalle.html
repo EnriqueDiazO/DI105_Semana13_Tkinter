@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Actividades y recursos · DI105</title>
+<style>
+body { margin: 0; font: 16px/1.55 system-ui, sans-serif; color: #1b2850; background: #f4f6fb; }
+main { max-width: 76rem; padding: 1.2rem 1.5rem 3rem; margin: auto; background: white; }
+h1, h2 { line-height: 1.25; }
+a { color: #29459c; }
+details { margin: .8rem 0; padding: .6rem; border: 1px solid #bec8e1; overflow-x: auto; }
+summary { cursor: pointer; font-weight: 650; }
+table { border-collapse: collapse; margin: .8rem 0; width: 100%; }
+td, th { padding: .5rem; border: 1px solid #dbe1ef; text-align: left; vertical-align: top; }
+th { background: #e9eeff; }
+img { display: block; height: auto; max-width: 100%; }
+code { overflow-wrap: anywhere; }
+pre { padding: .8rem; background: #eef1fb; overflow-x: auto; }
+</style>
+</head>
+<body><main>
+<nav><a href="../../00_EMPIEZA_AQUI.svg">Volver al esquema SVG</a> · <a href="../../README.md">Instalación y videoteca</a></nav>
+<h1>DI105 · Empieza aquí</h1>
+<h2>Instalar y abrir</h2>
+<p>Extrae todo el ZIP y abre una terminal en la carpeta extraída que contiene <strong>README.md</strong> y <strong>requirements.txt</strong>. Usa CPython <strong>3.14 de 64 bits con Tcl/Tk</strong>. En Linux, si usas el Python del sistema y le falta Tk, instala el paquete Tcl/Tk correspondiente a ese intérprete, habitualmente python3-tk. En Windows conserva el componente Tcl/Tk del instalador de CPython. Tkinter no se instala con pip.</p>
+<h3>Linux</h3>
+<pre><code class="language-bash">python3.14 -m venv .venv
+.venv/bin/python -m tkinter
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python 02_CODIGO/abrir_laboratorio.py
+</code></pre>
+<h3>Windows · PowerShell</h3>
+<pre><code class="language-powershell">py -3.14 -m venv .venv
+.\.venv\Scripts\python.exe -m tkinter
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe 02_CODIGO/abrir_laboratorio.py
+</code></pre>
+<p>Cierra la ventana de prueba de Tkinter antes de seguir. Usa siempre el mismo entorno. La instalación descarga las bibliotecas de PyPI y PyTorch CPU. Después, los modelos, videos y ejemplos funcionan localmente. No necesitas LaTeX, Java, PlantUML, Kdenlive ni Speech Note.</p>
+<p>Para los cuadernos, desde la misma carpeta ejecuta <code>.venv/bin/python -m jupyterlab</code> en Linux o <code>.\.venv\Scripts\python.exe -m jupyterlab</code> en Windows. Abre la carpeta <code>01_NOTEBOOKS</code> y usa <strong>Restart Kernel and Run All Cells</strong>. No es necesario volver a entrenar nada. Los botones del laboratorio abren los documentos y videos con las aplicaciones asociadas del sistema. Si tu sistema no tiene asociación para IPYNB, abre el cuaderno desde JupyterLab.</p>
+<h2>Ruta de estudio</h2>
+<p>Abre la <a href="../../00_NOTAS/DI105_Semana_13_Guia_Principal.pdf">Guía Principal</a> y sigue las flechas con el laboratorio abierto.</p>
+<p><img src="../../00_EMPIEZA_AQUI.svg" alt="Ruta con cuatro etapas de práctica y una rama de arquitecturas históricas" /></p>
+<p><a href="../../00_EMPIEZA_AQUI.svg">Abrir el esquema en SVG</a></p>
+<details>
+<summary>Ver qué hacer en cada pestaña</summary>
+
+<ol>
+<li><strong>PLN.</strong> Prueba el clasificador con «el telescopio observa la órbita». Abre «Tokenización y embeddings» y selecciona una fila. En «CBOW / Skip-gram», distingue predecir contexto de generar texto.</li>
+<li><strong>Atención.</strong> Carga «la célula recibe». En P, elige (2, 3) y modifica W_K. Restablece los valores y compara las cuatro variantes de «Máscaras». Reconstruye A y Z.</li>
+<li><strong>Transformers.</strong> Recorre las dos cabezas y el bloque pre-LN. Identifica qué operación mezcla posiciones y qué operación, la FFN, trabaja por fila.</li>
+<li><strong>Generación.</strong> Inspecciona «la célula» con MiniGPT. Escoge capa, cabeza y consulta. Contrasta ese mapa con «Logits y candidatos».</li>
+<li><strong>Ruta complementaria.</strong> Explora redes densas, convolucionales o recurrentes con el <a href="../../01_NOTEBOOKS/04_arquitecturas.ipynb">cuaderno puente</a> y la Guía §7.2. «Modo aplicado» indica que hay pesos reutilizados.</li>
+</ol>
+<p>En PLN se conserva la exportación JSON y la opción de consultar el código y su procedencia.</p>
+</details>
+
+<ul>
+<li><a href="../../01_COBERTURA_GUIA_VIDEOS.svg">Qué página de la Guía acompaña cada escena</a></li>
+<li><a href="../../02_INVENTARIO_ARQUITECTURAS.svg">Qué arquitecturas abre el laboratorio</a> y <a href="../../03_MAPA_CONTINUIDAD_SEMANAS_12_13.svg">qué se retoma de las semanas anteriores</a></li>
+<li><a href="../../FORO.md">Foro del curso</a>, <a href="../../03_DATOS/PROCEDENCIA.md">procedencia del corpus</a>, <a href="../../06_RESULTADOS/MODELOS.md">modelos locales</a> y <a href="../../08_FUENTES/REFERENCIAS.md">referencias</a></li>
+</ul>
+<h2>Videoteca</h2>
+<!-- inicio-videoteca -->
+
+<table>
+<thead>
+<tr>
+  <th>Tema</th>
+  <th>Notebook</th>
+  <th>Notas del video</th>
+  <th>MP4 y duración</th>
+  <th>Origen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Aplicaciones de PLN</td>
+  <td><a href="../../01_NOTEBOOKS/01_aplicaciones.ipynb">Cuaderno</a></td>
+  <td><a href="../../05_VIDEOS/01/notas.pdf">PDF</a></td>
+  <td><a href="../../05_VIDEOS/01/video_final.mp4">5:14</a> · <a href="../../05_VIDEOS/01/subtitulos.srt">SRT</a></td>
+  <td>S12 · 9 clasificadores, CBOW y Skip-gram</td>
+</tr>
+<tr>
+  <td>De recurrencia a atención</td>
+  <td><a href="../../01_NOTEBOOKS/02_atencion.ipynb">Cuaderno</a></td>
+  <td><a href="../../05_VIDEOS/02/notas.pdf">PDF</a></td>
+  <td><a href="../../05_VIDEOS/02/video_final.mp4">4:47</a> · <a href="../../05_VIDEOS/02/subtitulos.srt">SRT</a></td>
+  <td>S10–S12 · contraste con la demo S13</td>
+</tr>
+<tr>
+  <td>Atención paso a paso</td>
+  <td><a href="../../01_NOTEBOOKS/02_atencion.ipynb">Cuaderno</a></td>
+  <td><a href="../../05_VIDEOS/03/notas.pdf">PDF</a></td>
+  <td><a href="../../05_VIDEOS/03/video_final.mp4">4:42</a> · <a href="../../05_VIDEOS/03/subtitulos.srt">SRT</a></td>
+  <td>S13 · atención manual verificada</td>
+</tr>
+<tr>
+  <td>Del mecanismo al Transformer</td>
+  <td><a href="../../01_NOTEBOOKS/03_mini_gpt.ipynb">Cuaderno</a></td>
+  <td><a href="../../05_VIDEOS/04/notas.pdf">PDF</a></td>
+  <td><a href="../../05_VIDEOS/04/video_final.mp4">5:01</a> · <a href="../../05_VIDEOS/04/subtitulos.srt">SRT</a></td>
+  <td>S13 · bloque causal y F1–F2</td>
+</tr>
+<tr>
+  <td>Un pequeño modelo tipo GPT</td>
+  <td><a href="../../01_NOTEBOOKS/03_mini_gpt.ipynb">Cuaderno</a></td>
+  <td><a href="../../05_VIDEOS/05/notas.pdf">PDF</a></td>
+  <td><a href="../../05_VIDEOS/05/video_final.mp4">4:53</a> · <a href="../../05_VIDEOS/05/subtitulos.srt">SRT</a></td>
+  <td>S13 · MiniGPT entrenado con corpus S12</td>
+</tr>
+<tr>
+  <td>Laboratorio interactivo de autoatención y Transformers</td>
+  <td><a href="../../01_NOTEBOOKS/02_atencion.ipynb">Cuaderno</a></td>
+  <td><a href="../../05_VIDEOS/06/notas.pdf">PDF</a></td>
+  <td><a href="../../05_VIDEOS/06/video_final.mp4">3:42</a> · <a href="../../05_VIDEOS/06/subtitulos.srt">SRT</a></td>
+  <td>S13 · edición QKV, cuatro máscaras y traza real</td>
+</tr>
+</tbody>
+</table>
+<!-- fin-videoteca -->
+
+
+</main></body></html>

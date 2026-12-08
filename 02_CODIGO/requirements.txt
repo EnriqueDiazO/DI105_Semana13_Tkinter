@@ -1,0 +1,3 @@
+# Misma versión pública del curso; rueda CPU para Linux y Windows compatibles.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.14.1+cpu

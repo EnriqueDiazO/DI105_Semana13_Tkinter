@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fuentes del mapa de continuidad · DI105</title>
+<style>
+body { margin: 0; font: 16px/1.55 system-ui, sans-serif; color: #1b2850; background: #f4f6fb; }
+main { max-width: 76rem; padding: 1.2rem 1.5rem 3rem; margin: auto; background: white; }
+h1, h2 { line-height: 1.25; }
+a { color: #29459c; }
+details { margin: .8rem 0; padding: .6rem; border: 1px solid #bec8e1; overflow-x: auto; }
+summary { cursor: pointer; font-weight: 650; }
+table { border-collapse: collapse; margin: .8rem 0; width: 100%; }
+td, th { padding: .5rem; border: 1px solid #dbe1ef; text-align: left; vertical-align: top; }
+th { background: #e9eeff; }
+img { display: block; height: auto; max-width: 100%; }
+code { overflow-wrap: anywhere; }
+pre { padding: .8rem; background: #eef1fb; overflow-x: auto; }
+</style>
+</head>
+<body><main>
+<nav><a href="../../03_MAPA_CONTINUIDAD_SEMANAS_12_13.svg">Volver al esquema SVG</a> · <a href="../../README.md">Instalación y videoteca</a></nav>
+<h1>Semana 13 · Esquema de continuidad</h1>
+<p>Cada flecha indica <strong>qué se reutiliza</strong>. Retomar un concepto, reutilizar pesos de PLN y entrenar un modelo con el mismo corpus son operaciones distintas.</p>
+<p><img src="../../03_MAPA_CONTINUIDAD_SEMANAS_12_13.svg" alt="Mapa de las rutas de conceptos, pesos, prototipo y corpus de las semanas 10 a 13" /></p>
+<p><a href="../../03_MAPA_CONTINUIDAD_SEMANAS_12_13.svg">Abrir el esquema en SVG</a></p>
+<ul>
+<li><a href="../../00_NOTAS/DI105_Semana_13_Guia_Principal.pdf">Guía Principal</a></li>
+<li><a href="../../01_NOTEBOOKS/01_aplicaciones.ipynb">Cuaderno PLN</a> · <a href="../../01_NOTEBOOKS/02_atencion.ipynb">Cuaderno de atención</a> · <a href="../../01_NOTEBOOKS/03_mini_gpt.ipynb">Cuaderno MiniGPT</a></li>
+<li><a href="../../01_COBERTURA_GUIA_VIDEOS.svg">Cobertura por video y página</a></li>
+</ul>
+<details>
+<summary>Ver fuentes de origen, adaptaciones y alcance</summary>
+
+<p>Las rutas originales se refieren a la raíz del repositorio. Las de uso se refieren a la carpeta de la entrega.</p>
+<table>
+<thead>
+<tr>
+  <th>Aplicación o concepto</th>
+  <th>Origen comprobado y recursos</th>
+  <th>Adaptación y pestaña</th>
+  <th>Notebook</th>
+  <th>Notas / video</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Clasificación temática de frases en biología o astronomía</td>
+  <td>S12: <code>Semana12/fuente/00_NOTAS/DI105_Semana_12_Guia_Principal.tex</code>, caps. 1 y 6. Notebook <code>Semana12/fuente/01_NOTEBOOKS/01_embeddings_texto.ipynb</code>, «Formas, estados y relleno». <code>Semana12/fuente/02_CODIGO/predecir_texto.py</code>, <code>predecir</code>; 9 pesos <code>Semana12/fuente/06_RESULTADOS/texto/clasificador_*.pt</code>; corpus 16/4/4.</td>
+  <td><code>historico.py: clasificar</code>; mismas capas, pesos, léxico, truncamiento y último estado real. Se añaden inspección y metadatos. <strong>PLN / Aplicaciones de PLN</strong> y <strong>PLN / Tokenización y embeddings</strong>.</td>
+  <td>01</td>
+  <td>Guía cap. 2, video 01</td>
+</tr>
+<tr>
+  <td>Coseno y vecinos de palabras del vocabulario</td>
+  <td>S12: Guía, §§ «Qué mide una orientación» y «Límites del significado distribuido»; notebook 01, «Geometría»; <code>cargar_embeddings.py: main</code>, <code>embeddings_texto.py</code>, checkpoints <code>cbow.pt</code> y <code>skip_gram.pt</code> de la misma carpeta de texto.</td>
+  <td><code>historico.py: word2vec</code>; consulta interactiva de E, términos y vecinos; no es recuperación semántica de documentos. <strong>PLN / Aplicaciones de PLN</strong> y <strong>PLN / Tokenización y embeddings</strong>.</td>
+  <td>01</td>
+  <td>Guía cap. 2, video 01</td>
+</tr>
+<tr>
+  <td>Predicción de contexto de Word2Vec</td>
+  <td>S12: Guía, «Dos preguntas predictivas» y «Del producto interno a la pérdida»; notebook 01, «Word2Vec: dos direcciones de predicción»; <code>embeddings_texto.py</code>, ciclo CBOW y Skip-gram; tablas E y U verificadas.</td>
+  <td>Implementación nueva de la Semana 13 de una aplicación presentada en la Semana 12: inferencia interactiva de centro (CBOW, dos vecinos) o vecino (Skip-gram, un centro) con los pesos publicados. <strong>PLN / Aplicaciones de PLN</strong>.</td>
+  <td>01</td>
+  <td>Guía cap. 2, video 01</td>
+</tr>
+<tr>
+  <td>Texto, tokens, vocabulario, E, contexto</td>
+  <td>S12: Guía, §§ «La unidad que decidimos leer», «Densidad, distribución y búsqueda» y «Dos preguntas predictivas»; <code>embeddings_texto.py</code>, <code>tokenizar</code>, <code>codificar</code>.</td>
+  <td>Se mantiene NFC + minúsculas + letras y la notación de tabla; se añaden posiciones aprendidas solamente al modelo causal. <strong>PLN / Tokenización y embeddings</strong>.</td>
+  <td>01 y 03</td>
+  <td>Guía caps. 1 y 5, videos 01 y 04</td>
+</tr>
+<tr>
+  <td>RNN, estado, BPTT y dependencias</td>
+  <td>S10: <code>Semana10/fuente/latex/02_rnn_manual.tex</code>, <code>04_bptt.tex</code>, <code>05_gradientes.tex</code>; notebooks 02, 08 y 09 y <code>fuente/codigo/rnn_s10/manual.py</code>. Pesos de aire y precio de pollo en <code>Semana10/fuente/resultados</code>.</td>
+  <td>Contraste de caminos en el grafo, no comparación de precisión con el nuevo generador. <strong>PLN / Recorrido original</strong>.</td>
+  <td>02</td>
+  <td>Guía cap. 3, video 02</td>
+</tr>
+<tr>
+  <td>Compuertas y memoria de LSTM/GRU</td>
+  <td>S11: <code>Semana11/fuente/latex/DI105_Semana_11_Guia_Principal.tex</code>, «Estado oculto y LSTM» y «GRU y contraste de compuertas». Notebook <code>fuente/notebooks/01_lstm_gru_calidad_aire.ipynb</code>; <code>contenido_estudiante/04_MODELOS/{lstm,gru}_state_dict.pt</code> (temperatura). S12: <code>03_comparar_memoria.ipynb</code> y <code>06_RESULTADOS/memoria</code> (recuerdo sintético / aire).</td>
+  <td>Se conservan los antecedentes conceptuales. Esos pesos no son PLN. Los pesos recurrentes textuales sí son los del renglón 1. <strong>PLN / Recorrido original</strong>.</td>
+  <td>02</td>
+  <td>Guía cap. 3, video 02</td>
+</tr>
+<tr>
+  <td>Autoatención, cabezas y residual + normalización</td>
+  <td>Prototipo S13: <code>proyecto_atencion_transformers/src/{models,utils,train_demo}.py</code>. Tensores sintéticos y semilla 7, sin pesos entrenados, sin posiciones, sin FFN.</td>
+  <td><code>demo_original_s13.py</code> copia exacta de las clases. <code>inferencia.py: demo_original</code> recupera las cabezas del bloque del <strong>mismo</strong> clasificador, comprueba su salida contra el recorrido original. <strong>Atención</strong>.</td>
+  <td>02</td>
+  <td>Guía caps. 4 y 5, videos 03–04</td>
+</tr>
+<tr>
+  <td>Atención manual, máscara causal y sin máscara</td>
+  <td>S13: extensión con <a href="https://arxiv.org/abs/1706.03762">Vaswani et al.</a> §3.2 y <a href="https://nlp.seas.harvard.edu/annotated-transformer/">Harvard NLP</a>. Sin pesos semánticos.</td>
+  <td><code>atencion.py: ejemplo_numerico</code>, tres filas manuales; misma salida en todos los medios. <strong>Atención</strong>.</td>
+  <td>02</td>
+  <td>Guía cap. 4, video 03</td>
+</tr>
+<tr>
+  <td>Predicción siguiente token y generación</td>
+  <td>S13: ampliación curricular explícita, referencias de arquitectura y nanoGPT; el prototipo no implementa esta tarea. S12 predice contexto de Word2Vec, no una continuación autorregresiva.</td>
+  <td><code>transformer.py: MiniGPT</code>, pesos nuevos, validación y prueba por frase con el corpus S12. <strong>PLN / Aplicaciones de PLN</strong>, <strong>PLN / Tokenización y embeddings</strong>, <strong>Atención</strong> y <strong>PLN / Recorrido original</strong>.</td>
+  <td>03</td>
+  <td>Guía caps. 5–6, videos 04–05</td>
+</tr>
+</tbody>
+</table>
+<h2>Alcance y aclaraciones</h2>
+<ul>
+<li>Antes de la ampliación no se encontró una GUI Tkinter para PLN en los proyectos de origen S12/S13. Las interfaces de otras semanas son de visión, y el código audiovisual de S12 usa Tk para grabación/control, no como laboratorio de texto.</li>
+<li>No se localizaron aplicaciones ejecutables de sentimiento, traducción, reconocimiento de entidades ni búsqueda de documentos con evidencia curricular exigible. El Transformer original sí se estudia como arquitectura de traducción, no como servicio implementado.</li>
+<li>El <code>predecir</code> histórico no rellena al inferir una frase individual. Esto coincide con seleccionar su último paso real. En lote de entrenamiento sí se rellenan las secuencias. El laboratorio informa longitud efectiva y palabras desconocidas, sin cambiar el significado de los logits.</li>
+<li>La salida <code>attention_shape</code> de <code>run_demo</code> (prototipo S13) usa otra instancia de <code>AttentionBlock</code> e informa el promedio de cabezas. Es legítima como comprobación de forma, pero no describe la atención que dio los logits de ese clasificador. No se editó el prototipo.</li>
+<li><code>Evidencia se la Semana 13.docx</code> contiene un párrafo vacío y ningún recurso multimedia. No se deriva de él una práctica nueva. El foro «Ventajas de la atención frente a RNN» usa la rúbrica suministrada en el encargo.</li>
+<li>Los antecedentes visuales S10 y S12 abren con metadatos, continuidad, ruta de estudio e índice. S11 emplea una portada más compacta. La guía sigue el patrón inmediato de S12. Los PDF de video mantienen tipografía, paleta, encabezados y cajas, con navegación por tiempo.</li>
+</ul>
+</details>
+
+
+</main></body></html>

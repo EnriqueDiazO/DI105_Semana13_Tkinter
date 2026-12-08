@@ -1,0 +1,15 @@
+# Entorno local y cachés
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Editor y sistema
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp

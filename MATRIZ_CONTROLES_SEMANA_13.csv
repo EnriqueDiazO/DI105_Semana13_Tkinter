@@ -1,0 +1,163 @@
+﻿Pestaña/sección,Control y etiqueta exacta,Función,Ejemplo,Video y minuto,Apartado de las notas,Estado
+Inicio / principal,Inicio,Volver a la entrada común,"Desde Material, regresa a la entrada con las ocho rutas",09 · 00:00–00:26,"§A.1, p. 37 de la Guía · Notas 09",Disponible
+Inicio / principal,Redes densas,"Abrir neurona, MLP matemática y regresión",Distinguir un pase directo de un estado guardado,07 · 00:00–00:23,"§A.3, p. 38 de la Guía · Notas 07",Disponible
+Inicio / principal,Convolucionales,Abrir ventanas y clasificación de dígitos,Elegir correlación o cargar una CNN,08 · 00:00–00:26,"§A.6, p. 39 de la Guía · Notas 08",Disponible
+Inicio / principal,Recurrentes,Abrir celdas escalares y pronóstico horario,Elegir la RNN de tres pasos,02 · 00:00–00:27,"§3.1, p. 11 de la Guía · Notas 02",Disponible
+Inicio / principal,PLN,Abrir tareas de texto y sus fichas de interpretación,Pulsa el atajo PLN en Inicio,09 · 00:00–00:26,"§A.1, p. 37 de la Guía · Notas 09",Disponible
+Inicio / principal,Atención,Abrir cuatro fichas de cálculo de atención,Autoatención paso a paso,03 · 00:00–00:23,"§4.1, p. 13 de la Guía · Notas 03",Disponible
+Inicio / principal,Transformers,Recorrer un bloque pre-LN matemático,Embedding de dos por dos,04 · 00:00–00:21,"§5.4, p. 24 de la Guía · Notas 04",Disponible
+Inicio / principal,Generación,Inspeccionar una sola pasada de MiniGPT entrenado,"Prefijo «la célula», IDs [2, 14, 5]",05 · 01:58–02:24,"§6.4, p. 30 de la Guía · Notas 05",Disponible
+Inicio / principal,Material,"Acceder a guía, fichas y catálogo",Abrir la lista de recursos,09 · 00:26–00:52,"§A.2, p. 37 de la Guía · Notas 09",Disponible
+Inicio,Inventario de semanas 1 a 13,Abrir el inventario local,Localizar una arquitectura catalogada y distinguirla de una integrada,09 · 00:00–00:26,"§A.1, p. 37 de la Guía · Notas 09",Disponible
+Redes densas,Neurona / Perceptrón,Seleccionar la unidad escalar,"x=(1,2), z=.1, sigmoide=.524979",07 · 00:00–00:23,"§A.3, p. 38 de la Guía · Notas 07",Disponible
+Redes densas / Neurona,x,Editar 2 entradas finitas,De 1 2 a 1 3: z=-.15,07 · 00:23–00:47,"§A.3, p. 38 de la Guía · Notas 07",Disponible
+Redes densas / Neurona,w,Editar 2 pesos finitos,.5 -.25: segunda entrada contribuye con 3(-.25),07 · 00:23–00:47,"§A.3, p. 38 de la Guía · Notas 07",Disponible
+Redes densas / Neurona,sesgo,Sumar un escalar,.1 en el ejemplo inicial,07 · 00:00–00:23,"§A.3, p. 38 de la Guía · Notas 07",Disponible
+Redes densas / Neurona,"Selector sin rótulo: Escalón, Sigmoide, tanh, ReLU",Aplicar distintas activaciones a z; inicial Sigmoide,"Fijar z=-.15 y comparar Escalón, tanh y ReLU",07 · 00:47–01:02,"§A.3, p. 38 de la Guía · Notas 07",Disponible
+Redes densas / Neurona,Calcular,Evaluar la combinación y la salida,"Comparar z al pasar de x=(1,2) a (1,3)",07 · 00:23–00:47,"§A.3, p. 38 de la Guía · Notas 07",Disponible
+Redes densas,MLP / Forward / Backprop,Consultar cálculo y gradiente del caso 3–2–1,Dos ReLU ocultas y una salida sigmoide,07 · 01:37–02:05,"§A.4, p. 38 de la Guía · Notas 07",Disponible
+Redes densas / MLP,x,Editar 3 entradas finitas,1 2 -1 y pesos iniciales: p=.866458,07 · 01:37–02:05,"§A.4, p. 38 de la Guía · Notas 07",Disponible
+Redes densas / MLP,objetivo,Proporcionar etiqueta 0 o 1,1 → 0: pérdida .143341 → 2.013341 con mismo p,07 · 03:12–03:30,"§A.4, p. 38 de la Guía · Notas 07",Disponible
+Redes densas / MLP,"W₁[1,1]",Modificar un único peso de la primera capa,.5 → .1 baja p de .866458 a .824914,07 · 02:05–02:26,"§A.4, p. 38 de la Guía · Notas 07",Disponible
+Redes densas / MLP,η,Regular la actualización propuesta sin cambiar el gradiente actual,.1 → .2 cambia .51068 → .52137,07 · 02:48–03:12,"§A.4, p. 38 de la Guía · Notas 07",Disponible
+Redes densas / MLP,"Selector sin rótulo: Forward, Backpropagation",Mostrar activaciones o gradientes y actualización,"Conserva x y calcula primero el logit, luego δ",07 · 01:37–02:05,"§A.4, p. 38 de la Guía · Notas 07",Disponible
+Redes densas / MLP,Calcular,Evaluar de nuevo sin acumular pasos,BCE y gradientes para objetivo 0,07 · 03:12–03:30,"§A.4, p. 38 de la Guía · Notas 07",Disponible
+Redes densas / MLP,Notas S2,Abrir las notas de la arquitectura,Leer el caso del pase directo en §1.5,07 · 03:12–03:30,"§A.4, p. 38 de la Guía · Notas 07",Disponible
+Redes densas,MLP de pechuga,Entrar a la regresión histórica,"Fecha como covariable, precio en unidades del CSV",07 · 03:30–03:57,"§A.5, p. 39 de la Guía · Notas 07",Disponible
+Redes densas / MLP de pechuga,Fecha ISO,Introducir fecha año-mes-día (inicial 2023-01-01),2023-01-08 produce 99.0483,07 · 03:57–04:18,"§A.5, p. 39 de la Guía · Notas 07",Disponible
+Redes densas / MLP de pechuga,Ejecutar modelo,Cargar pesos y escaladores; inferir sin reentrenar,2023-01-01 produce 98.9180,07 · 03:30–03:57,"§A.5, p. 39 de la Guía · Notas 07",Disponible
+Convolucionales,Convolución y pooling,Elegir la ficha de ventanas,Cargar la correlación de 4×4 con filtro de 2×2,08 · 00:00–00:26,"§A.6, p. 39 de la Guía · Notas 08",Disponible
+Convolucionales / Ventanas,"Selector sin rótulo: Correlación, Máximo, Promedio",Cambiar operación y cargar su ejemplo; inicia Correlación,Pooling máximo 5 y promedio 3 con idéntica ventana,08 · 01:24–01:45,"§A.7, p. 39 de la Guía · Notas 08",Disponible
+Convolucionales / Ventanas,Paso,Desplazar la ventana 1–4 píxeles,1 → 2 cambia mapa de 3×3 a 2×2,08 · 00:26–00:44,"§A.6, p. 39 de la Guía · Notas 08",Disponible
+Convolucionales / Ventanas,Relleno,Agregar borde de 0–2 ceros en correlación; deshabilitado en pooling,p=1 y s=1 dan 5×5,08 · 00:44–01:03,"§A.6, p. 39 de la Guía · Notas 08",Reparada · no editable en pooling
+Convolucionales / Ventanas,Imagen,Editar matriz rectangular ≤8×8,Imagen 4×4 cargada por el ejemplo,08 · 00:00–00:26,"§A.6, p. 39 de la Guía · Notas 08",Disponible
+Convolucionales / Ventanas,Filtro o forma del pooling,Editar coeficientes en correlación o sólo la forma cuadrada en pooling,Cambiar el último −1 por 1,08 · 01:03–01:24,"§A.6, p. 39 de la Guía · Notas 08",Disponible
+Convolucionales / Ventanas,Recalcular,Aplicar las entradas presentes y verificar forma y rango,"Paso 0 se rechaza, preservando mapa y resaltado",08 · 01:03–01:24,"§A.6, p. 39 de la Guía · Notas 08",Reparada · selección anterior verificable
+Convolucionales / Ventanas,Ejemplo de la semana,Reponer entradas y paso del modo seleccionado,Para correlación vuelve a paso 1 y relleno 0,08 · 00:00–00:26,"§A.6, p. 39 de la Guía · Notas 08",Disponible
+Convolucionales / Ventanas,Notas de pooling S7,Consultar guía histórica,Contrastar máximo y promedio,08 · 01:45–02:05,"§A.7, p. 39 de la Guía · Notas 08",Disponible
+Convolucionales / Ventanas,Mapa de salida: selección de celda,"Mostrar ventana y sus productos, máximo o promedio",Esquina inicial de Máximo: 5,08 · 01:24–01:45,"§A.7, p. 39 de la Guía · Notas 08",Disponible
+Convolucionales,LeNet y AlexNet Mini,Abrir clasificación de dígitos,"Índice 0, misma muestra para las dos redes",08 · 02:05–02:31,"§A.8, p. 39 de la Guía · Notas 08",Disponible
+Convolucionales / Dígitos,"Selector sin rótulo: LeNet, AlexNet Mini",Elegir cuál checkpoint cargar; inicial LeNet,6 mapas de 28×28 frente a 16 de 32×32,08 · 02:31–02:56,"§A.8, p. 39 de la Guía · Notas 08",Disponible
+Convolucionales / Dígitos,Índice,Elegir fila entera de 0 a 1796; inicial 0,1 produce clase y predicción 1,08 · 02:56–03:19,"§A.8, p. 39 de la Guía · Notas 08",Disponible
+Convolucionales / Dígitos,Ejecutar modelo,"Preprocesar y mostrar imagen, primer mapa, logits y formas","0 para LeNet: predicción 0, logits no son probabilidades",08 · 02:05–02:31,"§A.8, p. 39 de la Guía · Notas 08",Disponible
+Recurrentes,RNN,Consultar la transición de la celda escalar de S10,Tres entradas y tres estados ordenados,02 · 00:00–00:27,"§3.1, p. 11 de la Guía · Notas 02",Disponible
+Recurrentes / RNN,Serie x,Editar 1–12 observaciones,1 .5 -.5,02 · 00:00–00:27,"§3.1, p. 11 de la Guía · Notas 02",Disponible
+Recurrentes / RNN,wₓ,Ponderar entrada de cada paso,.8 por la observación,02 · 00:00–00:27,"§3.1, p. 11 de la Guía · Notas 02",Disponible
+Recurrentes / RNN,wₕ,Ponderar el estado previo,.5 → 0 elimina su contribución,02 · 00:27–00:49,"§3.3, p. 12 de la Guía · Notas 02",Disponible
+Recurrentes / RNN,b,Sumar un sesgo fijo en cada paso,.1 en los tres pasos,02 · 00:00–00:27,"§3.1, p. 11 de la Guía · Notas 02",Disponible
+Recurrentes / RNN,h inicial,Fijar estado antes de recibir x₁,0 para la primera transición,02 · 00:00–00:27,"§3.1, p. 11 de la Guía · Notas 02",Disponible
+Recurrentes / RNN,Calcular; Traza (celdas seleccionables),"Ejecutar y seguir entrada, h previo, preactivación y nuevo estado",Fila 3: a=.047651 con peso .5,02 · 00:00–00:27,"§3.1, p. 11 de la Guía · Notas 02",Disponible
+Recurrentes,LSTM,Consultar memoria y estado de una celda escalar,"x=1, h previo=.25, c previo=.5",02 · 00:49–01:12,"§3.2, p. 11 de la Guía · Notas 02",Disponible
+Recurrentes / LSTM,"x, h previo, c previo","Editar entrada, estado visible y memoria previa",Cambiar sólo c previo a 0 elimina f·.5,02 · 01:34–01:58,"§3.2, p. 11 de la Guía · Notas 02",Disponible
+Recurrentes / LSTM,Entrada; Olvido,Leer factores sigmoides de escritura y retención,.721115 y .610639 para el caso inicial,02 · 00:49–01:12,"§3.2, p. 11 de la Guía · Notas 02",Disponible
+Recurrentes / LSTM,Candidato; Celda,Leer propuesta tanh y mezcla de memoria,−.268271 y .111865 para el caso inicial,02 · 01:12–01:34,"§3.2, p. 11 de la Guía · Notas 02",Disponible
+Recurrentes / LSTM,Salida; Oculto,Leer compuerta o nuevo estado expuesto,.562177 y .062627 para el caso inicial,02 · 01:34–01:58,"§3.2, p. 11 de la Guía · Notas 02",Disponible
+Recurrentes / LSTM,Calcular; Compuertas (filas seleccionables),Evaluar la transición y seleccionar cómo leerla,Seleccionar Celda por botón o fila,02 · 01:12–01:34,"§3.2, p. 11 de la Guía · Notas 02",Disponible
+Recurrentes,GRU,Consultar una celda sin memoria c separada,"x=1, h previo=.25",02 · 01:58–02:16,"§3.2, p. 11 de la Guía · Notas 02",Disponible
+Recurrentes / GRU,"x, h previo",Editar entrada y estado anterior,h previo .25 → 0,02 · 02:16–02:41,"§3.2, p. 11 de la Guía · Notas 02",Disponible
+Recurrentes / GRU,Reinicio; Candidato,Regular aporte recurrente y construir propuesta,r=.721115 afecta sólo al candidato,02 · 01:58–02:16,"§3.2, p. 11 de la Guía · Notas 02",Disponible
+Recurrentes / GRU,Actualización; Oculto,Ponderar estado previo y propuesta,z=.610639; estado inicial del caso .051597,02 · 02:16–02:41,"§3.2, p. 11 de la Guía · Notas 02",Disponible
+Recurrentes / GRU,Calcular; Compuertas (filas seleccionables),Evaluar y leer la misma transición,Comprobar la salida después de cambiar h previo,02 · 02:16–02:41,"§3.2, p. 11 de la Guía · Notas 02",Disponible
+Recurrentes,Pronóstico horario,Cargar celdas reales para ventana horaria,12 datos previos y un objetivo separado,02 · 02:41–03:07,"§A.9, p. 40 de la Guía · Notas 02",Disponible
+Recurrentes / Pronóstico,"Selector sin rótulo: LSTM, GRU",Elegir estado guardado; inicial LSTM,Mismo índice 1511: 17.07488 frente a 17.12318 °C,02 · 03:07–03:26,"§A.9, p. 40 de la Guía · Notas 02",Disponible
+Recurrentes / Pronóstico,Índice del objetivo,Seleccionar hora entera que deja 12 filas previas; inicial 1511,1512 desplaza la ventana y el objetivo,02 · 03:26–03:49,"§A.9, p. 40 de la Guía · Notas 02",Disponible
+Recurrentes / Pronóstico,Ejecutar modelo,"Estandarizar, inferir e invertir escala",Comparar triángulo y cuadrado en la gráfica,02 · 02:41–03:07,"§A.9, p. 40 de la Guía · Notas 02",Disponible
+PLN,Aplicaciones de PLN,Abrir tareas para texto libre,Clasificación temática con ejemplo precargado,01 · 00:00–00:22,"§2.1, p. 8 de la Guía · Notas 01",Disponible
+PLN / Aplicaciones,"Selector sin rótulo: Clasificación temática, Similitud léxica, Predicción Word2Vec, Siguiente token y generación",Decidir qué salida se pide,"Dos clases frente a coseno, contexto o continuación",01 · 00:00–00:22,"§2.1, p. 8 de la Guía · Notas 01",Disponible
+PLN / Clasificación,"Selector sin rótulo: RNN · conjunta, LSTM · conjunta, GRU · conjunta (y cada celda en los 3 modos)","Variar actualización del estado, no longitud; LSTM · conjunta es inicial","Misma frase, tres masas de astronomía",01 · 00:49–01:13,"§2.1, p. 8 de la Guía · Notas 01",Disponible
+PLN / Clasificación,"Selector de modelo: conjunta, local_congelada, local_afinada para RNN/LSTM/GRU",Cargar otro estado según política histórica de E,"Con LSTM, congelada da biología .5023; afinada astronomía .7900",01 · 01:54–02:19,"§2.1, p. 8 de la Guía · Notas 01",Disponible
+PLN / Aplicaciones,Cuadro de texto sin rótulo,Introducir caracteres; la regla conserva letras y aplica límites por modelo,"La NIÑA mira la órbita y la estrella 123.: 2 desconocidas, 3 descartadas",01 · 02:39–03:04,"§1.1, p. 6 de la Guía · Notas 01",Disponible
+PLN / Aplicaciones,Cargar ejemplo,"Reponer el texto de la tarea y, para Word2Vec, del modelo",Clasificación: «el telescopio observa la órbita»,01 · 00:22–00:49,"§2.1, p. 8 de la Guía · Notas 01",Disponible
+PLN / Aplicaciones,Ejecutar,Carga bajo demanda e inferencia sin cambiar pesos,"Logits (−.5583,.4342) → astronomía .7296",01 · 00:22–00:49,"§2.1, p. 8 de la Guía · Notas 01",Disponible
+PLN / Aplicaciones,Cancelar,Evitar publicar el cálculo en curso; habilitado sólo en ese estado,El pie dice que el resultado anterior no cambió,01 · 04:13–04:33,"§2.1, p. 8 de la Guía · Notas 01",Condicional · ocupado
+PLN / Aplicaciones,Limpiar,Borrar entrada y salida activa; invalida representaciones,Al cambiar de ficha ya no hay filas,01 · 06:38–06:56,"§1.2, p. 6 de la Guía · Notas 01",Disponible
+PLN / Aplicaciones,Ver código y procedencia,"Mostrar origen, estado, función, modelo, huella del último resultado",Confirmar LSTM · conjunta antes de citar los logits,01 · 03:32–03:52,"§2.1, p. 8 de la Guía · Notas 01",Disponible
+PLN / Aplicaciones,Exportar JSON,Guardar la última evidencia con configuración,"resultado-pln.json, no checkpoint",01 · 03:52–04:13,"§2.1, p. 8 de la Guía · Notas 01",Disponible
+PLN / Aplicaciones,Barra vertical de resultados,Leer puntuaciones y explicación al pie,Entrada y límites del resultado largo,01 · 00:22–00:49,"§2.1, p. 8 de la Guía · Notas 01",Disponible
+PLN / Similitud léxica,"Selector sin rótulo: CBOW, Skip-gram",Elegir la tabla E aprendida de contexto,Par célula/estrella: .1649 → .7142,01 · 04:54–05:12,"§2.2, p. 9 de la Guía · Notas 01",Disponible
+PLN / Similitud léxica,Cuadro de texto: una o dos palabras de vocabulario,"Con dos, un coseno; con una, cinco vecinos sin incluirse",«célula» o error «xilófono»,01 · 05:12–05:31,"§2.2, p. 9 de la Guía · Notas 01",Disponible
+PLN,CBOW / Skip-gram,Seleccionar ficha explicativa y atajos,Abrir CBOW o Skip-gram con ejemplo válido,01 · 05:51–06:15,"§2.3, p. 9 de la Guía · Notas 01",Disponible
+PLN / Predicción Word2Vec,CBOW (atajo y opción del selector),Preparar o seleccionar modelo; solicita dos vecinos,«la recibe» → célula .9931,01 · 05:51–06:15,"§2.3, p. 9 de la Guía · Notas 01",Disponible
+PLN / Predicción Word2Vec,Skip-gram (atajo y opción del selector),Preparar o seleccionar modelo; solicita sólo el centro,«célula» → la .4992,01 · 06:15–06:38,"§2.3, p. 9 de la Guía · Notas 01",Disponible
+PLN / Generación de texto,MiniGPT · entrenado (opción del selector),"Usar vocabulario, configuración y pesos del checkpoint S13-v1",«la célula» completa «recibe luz» y EOS,05 · 00:24–00:47,"§6.5, p. 33 de la Guía · Notas 05",Disponible
+PLN / Generación de texto,MiniGPT · sin entrenar (opción del selector),Usar la misma configuración con pesos iniciales de semilla fija,Con idéntica entrada: EOS antes de producir palabra,05 · 00:47–01:08,"§6.5, p. 33 de la Guía · Notas 05",Disponible
+PLN / Generación de texto,Máx. nuevos,Entero 1–12; inicial 6; aparece sólo para generación,1 conserva «recibe» y para por límite,05 · 00:00–00:24,"§6.5, p. 33 de la Guía · Notas 05",Condicional · sólo generación
+PLN,Tokenización y embeddings,Presentar la entrada efectiva de la última consulta,"Caso largo de clasificación: forma (1, 5, 8)",01 · 03:04–03:32,"§1.2, p. 6 de la Guía · Notas 01",Disponible
+PLN / Representación,"Tabla: Posición, Token antes de indexar, ID, Vocabulario; filas y barra vertical",Seleccionar E; en MiniGPT también P y E+P,"Índice 3 de prefijo largo: «y», UNK, ID 1",05 · 01:35–01:58,"§1.2, p. 6 de la Guía · Notas 05",Disponible
+PLN / Representación,Área y barra vertical del vector,Leer las coordenadas recuperadas,Distinguir un ID de sus rasgos y de la posición,05 · 01:35–01:58,"§1.2, p. 6 de la Guía · Notas 05",Disponible
+PLN,Trazas del prototipo y MiniGPT,"Abrir traza compacta, diferente del laboratorio matemático de la pestaña superior",Alternar tres orígenes,06 · 03:41–04:05,"§4.2, p. 14 de la Guía · Notas 06",Disponible
+PLN / Trazas,Selector sin rótulo: Ejemplo numérico didáctico,Traer 3 posiciones y 1 cabeza,Escoger Causal para la consulta «célula»,06 · 03:41–04:05,"§4.2, p. 14 de la Guía · Notas 06",Disponible
+PLN / Trazas,Prototipo S13 · sin entrenar (opción),Usar una capa aleatoria con 3 cabezas; sólo expone A,Cabeza 2 con identificadores sintéticos,06 · 04:05–04:30,"§5.5, p. 26 de la Guía · Notas 06",Disponible
+PLN / Trazas,Último MiniGPT ejecutado (opción),Inspeccionar el primer paso de la última generación de Aplicaciones,"Si falta una ejecución, vuelve al ejemplo y avisa",06 · 04:30–04:47,"§6.4, p. 30 de la Guía · Notas 06",Condicional · necesita ejecución previa
+PLN / Trazas,"Sin máscara, Causal (selector)",Cambiar permisos sólo en ejemplo numérico,La futura «recibe» queda bloqueada para «célula»,06 · 03:41–04:05,"§4.2, p. 14 de la Guía · Notas 06",Condicional · sólo ejemplo numérico
+PLN / Trazas,Capa; Cabeza,Inspeccionar índices según el origen,MiniGPT: capa 2 y cabeza 2,06 · 04:47–05:08,"§6.4, p. 30 de la Guía · Notas 06",Disponible
+PLN / Trazas,Consulta; mapa A clicable,Seleccionar fila en base 0,"Fila 2, «célula» después de BOS y «la»",06 · 04:47–05:08,"§6.4, p. 30 de la Guía · Notas 06",Disponible
+PLN / Trazas,"Matriz (A, X, W_Q, W_K, W_V, Q, K, V, S, M, Z según origen)",Cambiar el detalle; el mapa siempre es A,Z del MiniGPT frente a sólo A del prototipo,06 · 05:08–05:30,"§6.4, p. 30 de la Guía · Notas 06",Disponible
+PLN / Trazas,Divisor y barra del detalle,Ampliar y leer el panel sin alterar la traza,Dar espacio al detalle de Z,06 · 05:08–05:30,"§6.4, p. 30 de la Guía · Notas 06",Disponible
+PLN / Trazas,Exportar traza,"Guardar matrices y selección; con MiniGPT, inferencia asociada","traza-atencion.json con (1,1,2) en base 0",06 · 05:08–05:30,"§6.4, p. 30 de la Guía · Notas 06",Disponible
+PLN,Recorrido original,Consultar arquitectura y variantes; texto desplazable,Lectura de fuente–destino frente al decodificador,04 · 04:30–04:53,"§5.5, p. 26 de la Guía · Notas 04",Disponible
+PLN / Recorrido original,Localizar el forward; barra del texto,Abrir implementación o desplazar la explicación,Ubicar MiniGPT.forward fuera de Tk,04 · 04:30–04:53,"§5.5, p. 26 de la Guía · Notas 04",Disponible
+Atención,Autoatención paso a paso,Elegir cálculo editable de una cabeza,«la célula recibe» en 3×2,03 · 00:00–00:23,"§4.1, p. 13 de la Guía · Notas 03",Disponible
+Atención / Etapas (comunes a tres fichas),Cargar ejemplo de la guía,Reponer datos del caso seleccionado,"X, W_Q, W_K, W_V del ejemplo",03 · 00:00–00:23,"§4.1, p. 13 de la Guía · Notas 03",Disponible
+Atención / Etapas (comunes),Calcular todo,Reconstruir traza con entradas actuales,"W_K[2,2] de 1 a 2: P[2,3] de 2 a 3",03 · 01:25–01:52,"§4.5, p. 19 de la Guía · Notas 03",Disponible
+Atención / Etapas (comunes),Paso anterior; Paso siguiente,Avanzar o retroceder sin cambiar datos,De P a S o de K a V,03 · 01:05–01:25,"§4.6, p. 19 de la Guía · Notas 03",Disponible
+Atención / Etapas (comunes),Reproducir; Pausar,Iniciar/detener avance temporizado,Pausar sin perder la etapa,03 · 03:58–04:21,"§4.3, p. 14 de la Guía · Notas 03",Disponible
+Atención / Etapas (comunes),Intervalo por paso (ms),Regular 350–2400 ms; inicia 1050,"620 ms modifica velocidad, no pesos",03 · 03:58–04:21,"§4.3, p. 14 de la Guía · Notas 03",Disponible
+Atención / Etapas (comunes),Restablecer,Volver a primera etapa y configuración inicial del ejemplo,"Recuperar Libre, escala y W_K original",03 · 02:35–02:54,"§4.3.1, p. 15 de la Guía · Notas 03",Disponible
+Atención / Autoatención,"Libre, Causal (selector)",Cambiar la máscara aditiva,"A[2,3] pasa de .50349 a 0",03 · 02:54–03:15,"§4.3.2, p. 16 de la Guía · Notas 03",Disponible
+Atención / Autoatención,"Ejemplo de la guía, Proyecciones distintas (selector)",Cargar valores y formas de la matriz de cada caso,"Cambian W_Q, W_K y W_V sin modificar la tarea",03 · 02:16–02:35,"§4.5, p. 19 de la Guía · Notas 03",Disponible
+Atención / Autoatención,Escalar por √d_k,Usar P/√d_k o P; inicialmente marcado,"P=2, S=1.41421 marcado o 2 sin escala",03 · 01:05–01:25,"§4.6, p. 19 de la Guía · Notas 03",Disponible
+Atención / Autoatención,Editar entradas,Mostrar u ocultar el bloque de editores,Mostrar W_K que se va a cambiar,03 · 01:25–01:52,"§4.5, p. 19 de la Guía · Notas 03",Condicional · abre los editores
+Atención / Autoatención,X; W_Q; W_K; W_V,Editar matrices finitas de hasta 8×8 y formas compatibles,Una fila mal formada no sustituye el cálculo anterior,03 · 01:25–01:52,"§4.5, p. 19 de la Guía · Notas 03",Condicional · Editar entradas
+Atención / Autoatención,Etiquetas de fila,"Asignar texto a filas; si no coincide la cuenta, rótulos t1, t2…",Cambiar a «a b c» sin cambiar el producto,03 · 02:16–02:35,"§4.5, p. 19 de la Guía · Notas 03",Condicional · Editar entradas
+Atención / Etapas (comunes),"Botones 1 · Q, 2 · K, 3 · V, 4 · P, 5 · S, 6 · A, 7 · Z",Saltar a la operación sin recalcular con otros parámetros,4 · P muestra el producto de una consulta y una clave,03 · 00:42–01:05,"§4.3, p. 14 de la Guía · Notas 03",Disponible
+Atención / Etapas (comunes),Celdas clicables del resultado; mapa,"Seleccionar producto, peso o mezcla; resaltar fila/columna","Z de la segunda fila causal es (2,1)",03 · 03:15–03:36,"§4.3.2, p. 16 de la Guía · Notas 03",Disponible
+Atención / Etapas (comunes),"Visualización: A, S",Alternar mapa y escala; se muestra desde P según la etapa,"A es peso, S es puntuación escalada",03 · 03:36–03:58,"§4.2, p. 14 de la Guía · Notas 03","Condicional · etapas P, S, A, Z, C u O"
+Atención,Máscaras,Comparar 4 reglas con un mismo tensor de entrada,"Libre, Causal, Padding y Causal + padding",06 · 00:00–00:28,"§4.4, p. 17 de la Guía · Notas 06",Disponible
+Atención / Máscaras,Selector sin rótulo: S · puntuaciones escaladas,Ver compatibilidades antes de sumar máscara,El S base es el mismo en los 4 paneles,06 · 00:28–00:44,"§4.4, p. 17 de la Guía · Notas 06",Disponible
+Atención / Máscaras,M · máscara aditiva,Ver la matriz de permisos en forma 0/−∞,La clave PAD se bloquea en Padding,06 · 00:44–01:03,"§4.4, p. 17 de la Guía · Notas 06",Disponible
+Atención / Máscaras,L · S + M,Inspeccionar la suma aditiva,Clave bloqueada pasa a −∞,06 · 01:03–01:20,"§4.4, p. 17 de la Guía · Notas 06",Disponible
+Atención / Máscaras,E · exp(L − máximo),Leer exponenciales desplazadas,Un elemento máximo vale 1 y bloqueados valen 0,06 · 01:20–01:36,"§4.4, p. 17 de la Guía · Notas 06",Disponible
+Atención / Máscaras,D · suma por fila,Leer el denominador por consulta,Cada D suma los E de su fila,06 · 01:36–01:55,"§4.4, p. 17 de la Guía · Notas 06",Disponible
+Atención / Máscaras,A · distribución; Z · mezcla de valores,Separar la normalización del vector de salida,"Consulta 4: pesos sobre 4 columnas, mezcla de ancho 2",06 · 01:55–02:16,"§4.4, p. 17 de la Guía · Notas 06",Disponible
+Atención / Máscaras,Consulta; celdas clicables,Cambiar selección de 1 a 4; inicia en 2,"Cuarta consulta aún tiene claves, incluso cuando se enmascara PAD",06 · 01:55–02:16,"§4.4, p. 17 de la Guía · Notas 06",Disponible
+Atención,Atención cruzada,Comparar fuente y destino,Dos filas de destino y tres posiciones fuente,06 · 02:16–02:36,"§5.2, p. 23 de la Guía · Notas 06",Disponible
+Atención / Cruzada,Etapas y celdas (controles comunes),Reconstruir proyección con entradas de distinto origen,"Q de destino; K,V de fuente; A de 2×3",06 · 02:36–02:57,"§5.2, p. 23 de la Guía · Notas 06",Disponible
+Atención,Multi-Head Attention,Consultar dos cabezas y su proyección,Ambas transforman el mismo X,06 · 02:57–03:18,"§5.1, p. 21 de la Guía · Notas 06",Disponible
+Atención / Multi-Head,"Cabeza 1, Cabeza 2 (selector)",Cambiar la cabeza inspeccionada; inicia en 1,Comparar pesos de misma consulta y clave,06 · 02:57–03:18,"§5.1, p. 21 de la Guía · Notas 06",Disponible
+Atención / Multi-Head,8 · C; 9 · O; celdas clicables,Concatenar mezclas y proyectar,Una columna de C se copia; O combina ambas,06 · 03:18–03:41,"§5.1, p. 21 de la Guía · Notas 06",Disponible
+Transformers,"Nodos IDs → E + P, LN → atención, Suma → LN, FFN → suma, LN final, Logits → p",Saltar a un grupo funcional en el diagrama,Regresar a Embedding,04 · 04:12–04:30,"§5.1, p. 21 de la Guía · Notas 04",Disponible
+Transformers,← Anterior; Siguiente →,Recorrer los 14 elementos; respeta extremos,De Embedding a Posición,04 · 00:21–00:44,"§5.4.1, p. 25 de la Guía · Notas 04",Disponible
+Transformers,Dos cabezas completas,Ir a Multi-Head Attention,El atajo no ajusta la arquitectura real,04 · 04:12–04:30,"§5.1, p. 21 de la Guía · Notas 04",Disponible
+Transformers,Editar E; Editar P,Introducir matrices 2×2 con punto y coma entre filas,P=0 0; 0 0 hace X=E,04 · 00:21–00:44,"§5.4.1, p. 25 de la Guía · Notas 04",Disponible
+Transformers,Recalcular; Valores de la guía,Aplicar o reponer ambas matrices,Reponer P antes de leer la normalización,04 · 00:44–01:04,"§5.4.1, p. 25 de la Guía · Notas 04",Disponible
+Transformers / Etapa,Embedding; Posición,Mostrar la tabla de entrada o la suma E+P,"Seleccionar X[1,2] antes y después de P=0",04 · 00:21–00:44,"§5.4.1, p. 25 de la Guía · Notas 04",Disponible
+Transformers / Etapa,LayerNorm 1; Atención multi-head; Residual 1,Reconstruir primera rama desde el estado normalizado,"En Residual 1 se suma rama a X, no a LN₁(X)",04 · 01:25–01:43,"§5.4.1, p. 25 de la Guía · Notas 04",Disponible
+Transformers / Etapa,LayerNorm 2; FFN · afín; GELU; FFN · proyección; Residual 2,Reconstruir segunda rama por posición,"Sigue de U a H, G, F, Y sin mezcla entre tokens",04 · 01:58–02:14,"§5.4.2, p. 26 de la Guía · Notas 04",Disponible
+Transformers / Etapa,LayerNorm final; Proyección de vocabulario; Softmax y pérdida,"Ir de rasgos a puntuaciones, distribución y pérdida",Dos objetivos válidos; PAD se excluye,04 · 03:35–03:56,"§6.2, p. 29 de la Guía · Notas 04",Disponible
+Transformers / Etapa,LayerNorm · caso 6,"Ejemplo separado de ancho 4, con γ y β no neutros",Seleccionar una coordenada de la salida,04 · 03:56–04:12,"§5.3, p. 24 de la Guía · Notas 04",Disponible
+Transformers,Celdas de la última matriz,"Ver productos, suma o fórmula del paso actual",Reconstruir la normalización de una coordenada,04 · 00:44–01:04,"§5.4.1, p. 25 de la Guía · Notas 04",Disponible
+Generación,Campo de prefijo sin rótulo,Editar la entrada para una sola pasada; inicial «la célula»,«el telescopio» produce otra secuencia de IDs,05 · 05:14–05:38,"§6.5, p. 33 de la Guía · Notas 05",Disponible
+Generación,Inspeccionar prefijo,Cargar/inferir con S13-v1 entrenado y mostrar una traza,"IDs [2,14,5] y huella",05 · 01:58–02:24,"§6.4, p. 30 de la Guía · Notas 05",Disponible
+Generación,Generar en PLN,Copiar prefijo y preparar el modelo entrenado sin ejecutar,Llevar «el telescopio» a Aplicaciones,05 · 05:14–05:38,"§6.5, p. 33 de la Guía · Notas 05",Disponible
+Generación,Cancelar,Pedir cancelación del cálculo activo y evitar nueva traza,Misma acción global que en Aplicaciones; pie conserva el resultado,05 · 01:58–02:24,"§6.4, p. 30 de la Guía · Notas 05",Condicional · efecto en cálculo activo
+Generación,Capa; Cabeza; Consulta,"Seleccionar 1–2, 1–3 y posiciones existentes; consulta va al final tras inspeccionar","Capa 2, cabeza 3, consulta 2",05 · 02:24–02:52,"§6.4, p. 30 de la Guía · Notas 05",Disponible
+Generación / Vista,A y conexiones; mapa clicable,Enfocar pesos de una fila y el permiso causal,Grosor de las aristas según A; suma de fila 1,05 · 02:24–02:52,"§6.4, p. 30 de la Guía · Notas 05",Disponible
+Generación / Vista,S y máscara,Separar puntuación y permiso; ventana de hasta 5 posiciones,S finita frente a M igual a −∞,05 · 02:52–03:11,"§6.4.2, p. 32 de la Guía · Notas 05",Disponible
+Generación / Vista,"Q, K, V",Ver matrices por cabeza y consulta,Tres posiciones y ocho rasgos por proyección,05 · 03:11–03:34,"§6.4.1, p. 31 de la Guía · Notas 05",Disponible
+Generación / Vista,Salida Z,Ver resultado AV de una cabeza,"Z de ancho 8, todavía no es logit",05 · 03:34–03:52,"§6.4.2, p. 32 de la Guía · Notas 05",Disponible
+Generación / Vista,Proyección Q,Ver productos parciales y sesgo de la consulta,Seleccionar W_Q en panel 3 muestra el término 17,05 · 03:52–04:14,"§6.4.1, p. 31 de la Guía · Notas 05",Disponible
+Generación / Vista,Panel 8 columnas; celdas W_Q,Elegir panel 1–3 o una coordenada; sólo activo en Proyección Q,8 de 24 entradas visibles por panel,05 · 03:52–04:14,"§6.4.1, p. 31 de la Guía · Notas 05",Reparada · habilitación contextual
+Generación / Vista,Productos q·k,Ver ocho términos antes de dividir por √8,"Una suma por clave, no una probabilidad",05 · 04:14–04:32,"§6.4.2, p. 32 de la Guía · Notas 05",Disponible
+Generación / Vista,Mezcla AV,Ver productos por clave y rasgo; no son botones,Sumar por columna para reconstruir Z,05 · 04:32–04:46,"§6.4.2, p. 32 de la Guía · Notas 05",Disponible
+Generación / Vista,Logits y candidatos; barra vertical de la tabla,Ver vocabulario completo y candidatos filtrados,«recibe» .398543 y reservados con masa cero,05 · 04:46–05:14,"§6.5, p. 33 de la Guía · Notas 05",Reparada · tabla desplazable
+Material,Guía principal; Ruta de estudio; Referencias,"Abrir cálculo, ruta o bibliografía local",En Material localiza el documento de lectura,09 · 00:26–00:52,"§A.2, p. 37 de la Guía · Notas 09",Disponible
+Material,Notebook 01 · Aplicaciones; Notebook 02 · Atención; Notebook 03 · MiniGPT; Cuaderno · arquitecturas,Abrir los cuatro cuadernos distribuibles,Usar JupyterLab si no hay asociación,09 · 00:26–00:52,"§A.2, p. 37 de la Guía · Notas 09",Disponible
+Material,Inventario histórico; Guía por escena,Abrir inventario o índice con minutos y páginas,Distinguir evidencia actual de material catalogado,09 · 00:26–00:52,"§A.2, p. 37 de la Guía · Notas 09",Disponible
+Material / nueve filas,Video; Notas; Subtítulos,Abrir los recursos de la fila elegida con el sistema,"Para el 07, comparar reproducción, PDF y SRT",09 · 00:52–01:16,"§A.2, p. 37 de la Guía · Notas 09",Disponible
+Material / pie desplazable,Foro · Ventajas de la atención frente a RNN; Artículo original (web),Abrir la actividad local o el sitio del artículo,Bajar al final; sólo el artículo requiere conexión,09 · 00:52–01:16,"§A.2, p. 37 de la Guía · Notas 09",Disponible
+Fichas / Material de estudio,Abrir notas; Ejemplo resuelto,Abrir el PDF de referencia y seguir la sección indicada; pueden coincidir,Se abre el PDF de S1 desde Neurona / Perceptrón,09 · 02:19–02:38,"§A.2, p. 37 de la Guía · Notas 09",Disponible
+Fichas / Material de estudio,Ver video NN; Video S13 · puente NN; Consultar código; Abrir notebook,"Abrir video, implementación o cuaderno de la ficha",Observar la fila del laboratorio Autoatención y el PDF asociado,09 · 01:16–01:40,"§A.2, p. 37 de la Guía · Notas 09",Disponible
+Fichas / navegación,Barras vertical y horizontal; rueda,Revelar salida o controles sin cambiar cálculo,"Desplazar hasta figura, enlaces o catálogo",03 · 03:36–03:58,"§4.2, p. 14 de la Guía · Notas 03",Disponible
+Fichas / error al montar,Volver a intentar,Preparar de nuevo la vista que falló al faltar un dato,Copia incompleta simulada y recuperación real en MLP,09 · 02:00–02:19,"§A.2, p. 37 de la Guía · Notas 09",Condicional · error de preparación
+Diálogos de archivo y mensajes,Nombre de archivo; Guardar / Cancelar; Aceptar (según idioma del sistema),Confirmar o cerrar mensajes y escritura JSON; no se guarda al cancelar,"Guardar resultado-pln.json, cerrar procedencia o error de xilófono",01 · 03:52–04:13,"§2.1, p. 8 de la Guía · Notas 01",Disponible

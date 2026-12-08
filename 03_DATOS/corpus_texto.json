@@ -1,0 +1,104 @@
+{
+  "train": [
+    {
+      "texto": "la célula recibe energía",
+      "clase": 0
+    },
+    {
+      "texto": "el tejido contiene células",
+      "clase": 0
+    },
+    {
+      "texto": "la proteína regula el tejido",
+      "clase": 0
+    },
+    {
+      "texto": "el gen regula la proteína",
+      "clase": 0
+    },
+    {
+      "texto": "la célula contiene un gen",
+      "clase": 0
+    },
+    {
+      "texto": "el organismo recibe energía",
+      "clase": 0
+    },
+    {
+      "texto": "el tejido forma un organismo",
+      "clase": 0
+    },
+    {
+      "texto": "las células forman tejido",
+      "clase": 0
+    },
+    {
+      "texto": "la estrella emite luz",
+      "clase": 1
+    },
+    {
+      "texto": "el planeta recibe luz",
+      "clase": 1
+    },
+    {
+      "texto": "la órbita contiene un planeta",
+      "clase": 1
+    },
+    {
+      "texto": "el telescopio observa la estrella",
+      "clase": 1
+    },
+    {
+      "texto": "la estrella contiene energía",
+      "clase": 1
+    },
+    {
+      "texto": "el planeta recorre la órbita",
+      "clase": 1
+    },
+    {
+      "texto": "el telescopio recibe luz",
+      "clase": 1
+    },
+    {
+      "texto": "la órbita rodea la estrella",
+      "clase": 1
+    }
+  ],
+  "val": [
+    {
+      "texto": "el gen regula las células",
+      "clase": 0
+    },
+    {
+      "texto": "la proteína contiene energía",
+      "clase": 0
+    },
+    {
+      "texto": "el telescopio observa un planeta",
+      "clase": 1
+    },
+    {
+      "texto": "la estrella emite energía",
+      "clase": 1
+    }
+  ],
+  "test": [
+    {
+      "texto": "el tejido recibe energía",
+      "clase": 0
+    },
+    {
+      "texto": "el organismo contiene células",
+      "clase": 0
+    },
+    {
+      "texto": "el planeta recibe energía",
+      "clase": 1
+    },
+    {
+      "texto": "el telescopio observa la órbita",
+      "clase": 1
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+Air Quality (UCI Machine Learning Repository)
+Copyright/autoría acreditada a Saverio Vito.
+
+UCI publica este conjunto bajo Creative Commons Attribution 4.0 International
+(CC BY 4.0): https://creativecommons.org/licenses/by/4.0/
+
+Se permite compartir y adaptar el material, incluso para cualquier propósito,
+siempre que se proporcione atribución adecuada, un enlace a la licencia y se
+indiquen los cambios. La copia incluida fue transformada como se describe en
+AIR_QUALITY_PROCEDENCIA.md. Esta nota resume la atribución; el texto legal de la
+licencia se consulta en https://creativecommons.org/licenses/by/4.0/legalcode
+
+Referencia recomendada:
+Vito, S. (2008). Air Quality [Dataset]. UCI Machine Learning Repository.
+https://doi.org/10.24432/C59K5F

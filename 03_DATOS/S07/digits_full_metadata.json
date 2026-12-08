@@ -1,0 +1,32 @@
+{
+  "archivo": "digits_full.npz",
+  "sha256": "567ba27f8c0f12533318a8d6789196d33c3b976ebdd056ea5bcc3196f37c0e7c",
+  "origen_operativo": "sklearn.datasets.load_digits()",
+  "sklearn_version_generacion": "1.9.1",
+  "numpy_version_generacion": "2.5.3",
+  "python_version_generacion": "3.14.8",
+  "forma": [
+    1797,
+    8,
+    8
+  ],
+  "clases": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "rango_nativo": [
+    0,
+    16
+  ],
+  "normalizacion_modelos": "float32 / 16.0",
+  "origen_primario": "Alpaydin y Kaynak, Optical Recognition of Handwritten Digits, UCI, DOI 10.24432/C50P49",
+  "licencia_origen": "CC BY 4.0 según UCI Machine Learning Repository"
+}

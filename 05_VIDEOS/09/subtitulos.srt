@@ -1,0 +1,168 @@
+1
+00:00:00,370 --> 00:00:06,467
+Después de instalar con el README, arranca abrir
+laboratorio .py con el mismo Python que instaló las
+
+2
+00:00:06,467 --> 00:00:07,260
+dependencias.
+
+3
+00:00:07,533 --> 00:00:10,753
+Inicio ofrece los mismos destinos que la fila de pestañas.
+
+4
+00:00:11,009 --> 00:00:16,259
+El modo matemático expone cuentas, el aplicado recupera
+modelos al ejecutar.
+
+5
+00:00:16,519 --> 00:00:20,739
+Puedes volver a Inicio o usar las pestañas superiores en
+cualquier momento.
+
+6
+00:00:20,999 --> 00:00:25,919
+El inventario distingue los modelos integrados de los que
+sólo se consultan en su semana.
+
+7
+00:00:26,903 --> 00:00:30,953
+Material reúne la Guía principal, Ruta de estudio y
+Referencias.
+
+8
+00:00:31,237 --> 00:00:34,917
+Los botones Notebook apuntan a cuatro cuadernos de
+práctica.
+
+9
+00:00:35,200 --> 00:00:42,127
+Si el sistema no tiene asociación para cuadernos, abre
+Jupyter Lab desde el mismo entorno y busca cero uno
+
+10
+00:00:42,127 --> 00:00:42,780
+notebooks.
+
+11
+00:00:43,033 --> 00:00:47,923
+Inventario histórico separa material disponible de modelos
+sólo catalogados.
+
+12
+00:00:48,177 --> 00:00:51,677
+Guía por escena une cada video con minutos y páginas.
+
+13
+00:00:52,683 --> 00:00:54,693
+Cada fila repite tres recursos.
+
+14
+00:00:54,977 --> 00:00:57,237
+Video abre el MP4 con voz.
+
+15
+00:00:57,520 --> 00:01:00,610
+Notas abre las fórmulas y ejercicios de ese video.
+
+16
+00:01:00,873 --> 00:01:05,573
+Subtítulos permite cargar el SRT aparte si el reproductor
+lo necesita.
+
+17
+00:01:05,856 --> 00:01:10,476
+Baja con la barra o la rueda hasta el foro y el artículo
+original.
+
+18
+00:01:10,738 --> 00:01:13,168
+Las demostraciones y videos son locales.
+
+19
+00:01:13,443 --> 00:01:15,563
+El artículo web requiere conexión.
+
+20
+00:01:16,570 --> 00:01:19,330
+Las fichas tienen una fila Material de estudio.
+
+21
+00:01:19,581 --> 00:01:23,441
+Abrir notas y Ejemplo resuelto pueden abrir el mismo PDF.
+
+22
+00:01:23,724 --> 00:01:27,354
+El apartado indicado en la ficha lleva a la cuenta.
+
+23
+00:01:27,637 --> 00:01:34,886
+Ver video abre la demostración de esa ficha, Consultar
+código señala el archivo y Abrir notebook va a la práctica
+
+24
+00:01:34,886 --> 00:01:35,527
+vinculada.
+
+25
+00:01:35,811 --> 00:01:39,691
+El visor, reproductor o editor lo elige tu sistema, no Tk.
+
+26
+00:01:40,737 --> 00:01:45,137
+Este ensayo abre una ficha apuntando a una copia
+incompleta.
+
+27
+00:01:45,410 --> 00:01:51,560
+Si falta el caso de datos, el aviso identifica la ruta y
+aparece Volver a intentar.
+
+28
+00:01:51,811 --> 00:01:55,261
+Extrae el paquete completo antes de usar ese botón.
+
+29
+00:01:55,544 --> 00:02:00,294
+Una pestaña que no pudo prepararse no prueba que todas las
+demás estén dañadas.
+
+30
+00:02:01,337 --> 00:02:06,977
+Una vez que los datos vuelven a estar disponibles, Volver
+a intentar prepara otra vez esa ficha.
+
+31
+00:02:07,260 --> 00:02:10,260
+Regresa el caso de tres, dos y una neuronas.
+
+32
+00:02:10,543 --> 00:02:14,893
+Eso no sustituye la instalación de dependencias ni
+modifica un modelo.
+
+33
+00:02:15,135 --> 00:02:18,355
+Para continuar con este ejemplo, abre el video siete.
+
+34
+00:02:19,403 --> 00:02:22,143
+Pulsa Abrir notas en Neurona y perceptrón.
+
+35
+00:02:22,386 --> 00:02:26,456
+Se abre el PDF de Semana uno con el visor de este sistema.
+
+36
+00:02:26,697 --> 00:02:30,237
+Usa las secciones que indica la ficha, no sólo la portada.
+
+37
+00:02:30,521 --> 00:02:37,279
+Si no se abre un recurso, revisa que el paquete esté
+completo y que el sistema tenga una aplicación para ese
+
+38
+00:02:37,279 --> 00:02:38,281
+tipo de archivo.

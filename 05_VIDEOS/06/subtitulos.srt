@@ -1,0 +1,356 @@
+1
+00:00:00,370 --> 00:00:02,230
+En Atención, abre Máscaras.
+
+2
+00:00:02,513 --> 00:00:07,833
+Los cuatro paneles reutilizan exactamente la misma frase y
+una posición de relleno.
+
+3
+00:00:08,103 --> 00:00:10,823
+El selector de Consulta elige entre uno y cuatro.
+
+4
+00:00:11,107 --> 00:00:14,547
+En la segunda fila, libre admite todas las claves.
+
+5
+00:00:14,812 --> 00:00:17,442
+Causal bloquea las posiciones futuras.
+
+6
+00:00:17,726 --> 00:00:21,216
+Páding, relleno, bloquea la última clave.
+
+7
+00:00:21,499 --> 00:00:23,959
+La combinación aplica ambas reglas.
+
+8
+00:00:24,223 --> 00:00:28,113
+No se altera la matriz de entrada al pasar de un panel a
+otro.
+
+9
+00:00:29,137 --> 00:00:31,747
+Selecciona ese, puntuaciones escaladas.
+
+10
+00:00:32,020 --> 00:00:38,870
+Los cuatro paneles tienen las mismas compatibilidades
+iniciales, incluso si el pie enumera claves bloqueadas.
+
+11
+00:00:39,129 --> 00:00:40,669
+La regla se agrega después.
+
+12
+00:00:40,953 --> 00:00:43,743
+Este selector no vuelve elegible una clave.
+
+13
+00:00:44,770 --> 00:00:50,140
+En eme, máscara aditiva, cero deja pasar y menos infinito
+excluye una clave.
+
+14
+00:00:50,423 --> 00:00:52,563
+Localiza la última columna.
+
+15
+00:00:52,825 --> 00:00:56,255
+Una consulta de relleno puede seguir teniendo claves
+válidas.
+
+16
+00:00:56,529 --> 00:01:02,849
+Bloquear una clave de relleno no equivale a borrar la fila
+de consulta ni a calcular pérdida sobre ella.
+
+17
+00:01:03,870 --> 00:01:05,430
+Ele suma ese y eme.
+
+18
+00:01:05,703 --> 00:01:09,263
+Observa que una compatibilidad permitida se conserva.
+
+19
+00:01:09,537 --> 00:01:14,477
+Donde eme vale menos infinito, la puntuación combinada
+deja de ser finita.
+
+20
+00:01:14,753 --> 00:01:19,723
+Sumar la máscara a los pesos ya normalizados no haría el
+mismo cálculo.
+
+21
+00:01:20,770 --> 00:01:28,711
+En e, exponencial de ele menos su máximo, los bloqueos ya
+se vuelven ceros y el término permitido mayor se convierte
+
+22
+00:01:28,711 --> 00:01:29,190
+en uno.
+
+23
+00:01:29,438 --> 00:01:31,358
+Todavía no es una distribución.
+
+24
+00:01:31,610 --> 00:01:35,710
+Restar el máximo estabiliza; no cambia los cocientes
+finales.
+
+25
+00:01:36,737 --> 00:01:39,597
+En de se ve una suma de exponenciales por fila.
+
+26
+00:01:39,879 --> 00:01:44,819
+Sirve de denominador para esa consulta, no para todas las
+filas juntas.
+
+27
+00:01:45,062 --> 00:01:50,532
+Una fila completamente bloqueada no se puede normalizar:
+la rutina rechaza ese caso.
+
+28
+00:01:50,795 --> 00:01:54,635
+En estos cuatro ejemplos cada fila conserva al menos una
+clave.
+
+29
+00:01:55,670 --> 00:01:58,770
+En a, distribución, elige consulta cuatro.
+
+30
+00:01:59,043 --> 00:02:04,363
+Causal ya no tiene futuro que bloquear, pero relleno aún
+excluye la última clave.
+
+31
+00:02:04,647 --> 00:02:07,837
+Una celda de los paneles también selecciona su consulta.
+
+32
+00:02:08,120 --> 00:02:11,690
+En zeta, mira dos coordenadas de mezcla, no cuatro pesos.
+
+33
+00:02:11,973 --> 00:02:15,843
+Usa la barra del lienzo para ver las cuatro reglas y los
+enlaces debajo.
+
+34
+00:02:16,870 --> 00:02:18,990
+En Atención cruzada, abre cu.
+
+35
+00:02:19,237 --> 00:02:22,557
+Dos filas de destino se proyectan para hacer las
+consultas.
+
+36
+00:02:22,815 --> 00:02:26,045
+El producto seleccionado es de la segunda fila del
+destino.
+
+37
+00:02:26,329 --> 00:02:28,309
+La fuente tiene tres posiciones.
+
+38
+00:02:28,570 --> 00:02:35,390
+Las etapas usan matrices fijadas de la guía; aquí no hay
+editor de proyecciones ni selector de causalidad.
+
+39
+00:02:36,403 --> 00:02:38,813
+Ka y ve usan las tres filas de la fuente.
+
+40
+00:02:39,092 --> 00:02:42,792
+Por eso a es rectangular: dos consultas por tres claves.
+
+41
+00:02:43,076 --> 00:02:47,276
+En a, la fila de destino se normaliza entre las claves de
+fuente.
+
+42
+00:02:47,544 --> 00:02:50,414
+En zeta hay dos filas, una por consulta.
+
+43
+00:02:50,698 --> 00:02:56,778
+La máscara causal de una autoatención no se presume en
+este caso entre dos secuencias distintas.
+
+44
+00:02:57,803 --> 00:03:04,543
+En Multi head Attention, compara la misma consulta y clave
+con Cabeza uno y Cabeza dos.
+
+45
+00:03:04,827 --> 00:03:08,587
+Las cabezas usan la misma equis pero proyecciones
+diferentes.
+
+46
+00:03:08,849 --> 00:03:10,929
+En a puedes obtener pesos distintos.
+
+47
+00:03:11,205 --> 00:03:14,055
+El selector sólo cambia qué cálculo se muestra.
+
+48
+00:03:14,328 --> 00:03:17,508
+Las dos salidas siguen participando en la concatenación.
+
+49
+00:03:18,503 --> 00:03:22,553
+En ocho, ce, elige una columna de la segunda mezcla.
+
+50
+00:03:22,829 --> 00:03:25,089
+El color señala de qué cabeza se copió.
+
+51
+00:03:25,373 --> 00:03:27,323
+En nueve, o, pulsa una celda.
+
+52
+00:03:27,596 --> 00:03:32,896
+El producto por W_O mezcla rasgos de ambas cabezas y
+devuelve el ancho de salida.
+
+53
+00:03:33,169 --> 00:03:35,029
+No se agregan tokens al texto.
+
+54
+00:03:35,303 --> 00:03:41,233
+En cruzada y multi head tienes los mismos controles de
+avance y reproducción del video tres.
+
+55
+00:03:42,260 --> 00:03:48,980
+En PLN, Trazas del prototipo y MiniGPT abre el Ejemplo
+numérico didáctico.
+
+56
+00:03:49,263 --> 00:03:52,843
+En este modo sí se puede alternar Sin máscara y Causal.
+
+57
+00:03:53,092 --> 00:03:55,682
+Consulta se enumera desde cero en esta ficha.
+
+58
+00:03:55,929 --> 00:04:02,169
+Matriz cambia la lectura numérica del panel derecho sin
+reemplazar el mapa de pesos a de la izquierda.
+
+59
+00:04:02,452 --> 00:04:04,692
+La división del panel se puede arrastrar.
+
+60
+00:04:05,737 --> 00:04:08,417
+Elige Prototipo semana trece sin entrenar.
+
+61
+00:04:08,668 --> 00:04:14,978
+Es el bloque histórico, con cinco posiciones de
+identificadores sintéticos, una capa y tres cabezas.
+
+62
+00:04:15,261 --> 00:04:16,931
+Cambio Cabeza a dos.
+
+63
+00:04:17,215 --> 00:04:21,885
+Sólo se exportan pesos a, porque esta ruta no expone cu,
+ka y ve.
+
+64
+00:04:22,168 --> 00:04:23,888
+La máscara no se puede editar.
+
+65
+00:04:24,171 --> 00:04:27,781
+Un mapa con filas que suman uno puede salir de pesos
+aleatorios.
+
+66
+00:04:28,065 --> 00:04:29,595
+Eso no prueba comprensión.
+
+67
+00:04:30,637 --> 00:04:38,743
+Si pides Último MiniGPT ejecutado y no corriste antes una
+generación en Aplicaciones, la ficha vuelve al ejemplo
+
+68
+00:04:38,743 --> 00:04:39,467
+didáctico.
+
+69
+00:04:39,750 --> 00:04:41,100
+Lee el mensaje del pie.
+
+70
+00:04:41,376 --> 00:04:46,416
+El selector no genera por sí mismo y no utiliza la traza
+de un modelo diferente.
+
+71
+00:04:47,407 --> 00:04:52,237
+Ejecuta MiniGPT entrenado con la célula en Aplicaciones y
+vuelve a Trazas.
+
+72
+00:04:52,520 --> 00:04:54,950
+Ahora sí hay dos capas y tres cabezas.
+
+73
+00:04:55,223 --> 00:05:00,163
+Cambio a capa dos y cabeza dos, y pulso la fila célula del
+mapa.
+
+74
+00:05:00,447 --> 00:05:04,407
+Se inspecciona sólo el primer paso, antes de agregar
+palabras.
+
+75
+00:05:04,668 --> 00:05:08,288
+La causalidad pertenece al modelo y no se cambia aquí.
+
+76
+00:05:09,337 --> 00:05:11,067
+En Matriz, elige zeta.
+
+77
+00:05:11,344 --> 00:05:16,274
+Puedes ampliar el panel derecho con su divisor y
+desplazarte si la matriz es larga.
+
+78
+00:05:16,513 --> 00:05:23,862
+Exportar traza guarda las matrices, los índices de capa,
+cabeza y consulta desde cero, y la inferencia asociada a
+
+79
+00:05:23,862 --> 00:05:24,513
+este modo.
+
+80
+00:05:24,781 --> 00:05:29,911
+Es la evidencia numérica del paso, no una evaluación ni un
+nuevo checkpoint.

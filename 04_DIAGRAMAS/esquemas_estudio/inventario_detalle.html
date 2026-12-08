@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inventario de arquitecturas · DI105</title>
+<style>
+body { margin: 0; font: 16px/1.55 system-ui, sans-serif; color: #1b2850; background: #f4f6fb; }
+main { max-width: 76rem; padding: 1.2rem 1.5rem 3rem; margin: auto; background: white; }
+h1, h2 { line-height: 1.25; }
+a { color: #29459c; }
+details { margin: .8rem 0; padding: .6rem; border: 1px solid #bec8e1; overflow-x: auto; }
+summary { cursor: pointer; font-weight: 650; }
+table { border-collapse: collapse; margin: .8rem 0; width: 100%; }
+td, th { padding: .5rem; border: 1px solid #dbe1ef; text-align: left; vertical-align: top; }
+th { background: #e9eeff; }
+img { display: block; height: auto; max-width: 100%; }
+code { overflow-wrap: anywhere; }
+pre { padding: .8rem; background: #eef1fb; overflow-x: auto; }
+</style>
+</head>
+<body><main>
+<nav><a href="../../02_INVENTARIO_ARQUITECTURAS.svg">Volver al esquema SVG</a> · <a href="../../README.md">Instalación y videoteca</a></nav>
+<h1>DI105 · Inventario visual de arquitecturas</h1>
+<p>El esquema separa lo que puedes calcular o ejecutar en la aplicación de lo que se conserva como material histórico.</p>
+<p><img src="../../02_INVENTARIO_ARQUITECTURAS.svg" alt="Semanas 1 a 13 agrupadas por arquitectura, con el estado de cada recurso" /></p>
+<p><a href="../../02_INVENTARIO_ARQUITECTURAS.svg">Abrir el esquema en SVG</a></p>
+<p>Para practicar, abre el <a href="../../01_NOTEBOOKS/04_arquitecturas.ipynb">cuaderno de arquitecturas</a> y la <a href="../../00_NOTAS/DI105_Semana_13_Guia_Principal.pdf#page=34">Guía Principal, §7.2</a>.</p>
+<details>
+<summary>Consultar las fuentes, datos, checkpoints y notas por semana</summary>
+
+<p>Las rutas de repositorio se indican como referencias históricas. Los enlaces abren archivos de esta entrega.</p>
+<table>
+<thead>
+<tr>
+  <th>Semana y arquitectura</th>
+  <th>Cuentas o práctica realmente tratadas</th>
+  <th>Código original en el repositorio</th>
+  <th>Datos y pesos verificados en la fuente</th>
+  <th>Notas y visualización en S13</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>1 · Neurona artificial y perceptrón</strong></td>
+  <td>Producto ponderado y sesgo, umbral, sigmoide, tanh, ReLU, derivadas y saturación.</td>
+  <td><code>Semana1/proyecto_neurona_artificial/src/models.py</code>, <code>ArtificialNeuron</code>.</td>
+  <td>Vectores didácticos, sin checkpoint necesario para el cálculo.</td>
+  <td><a href="../../00_NOTAS/historico/DI105_Semana_01_Notas.pdf">S1 §§1.2–1.7</a>. <strong>Matemático:</strong> editar entrada, pesos y sesgo, cambiar la activación.</td>
+</tr>
+<tr>
+  <td><strong>2 · Densa, MLP, regresión</strong></td>
+  <td>Forward 3–2–1, neurona y MSE, primera actualización. MLP 1–8–1 con sigmoide interna para precio.</td>
+  <td><code>Semana2/contenido_estudiante/02_CODIGO/src/entrenamiento_red_densa.py</code> y <code>01_NOTEBOOKS/pechuga/01_MLP_8_neuronas.ipynb</code> de S2.</td>
+  <td><code>Semana2/contenido_estudiante/03_DATOS/pechuga/pechuga_con_hueso.csv</code> y <code>06_RESULTADOS/pechuga/mlp_8_neuronas.joblib</code> de S2.</td>
+  <td><a href="../../00_NOTAS/historico/DI105_Semana_02_Notas.pdf">S2 §§1.4–1.8</a>. <strong>Matemático y aplicado:</strong> forward visible y el modelo de precio en formato NumPy, sin instalar scikit-learn. Conversión de la misma solución, cotejada contra el JOBLIB en las 110 filas originales.</td>
+</tr>
+<tr>
+  <td><strong>3 · Densa 3–2–1 y ajuste</strong></td>
+  <td>BCE desde logits, once gradientes, ReLU en retropropagación, diferencias centrales y paso de SGD.</td>
+  <td><code>Semana3/contenido_estudiante/02_CODIGO/proyecto_backprop_gradiente/src/calculos_numpy.py</code>, <code>forward</code>, <code>retropropagacion</code>.</td>
+  <td>Recta de práctica y <code>red_3_2_1.csv</code>: cuatro ejemplos, pesos de S2 y etiquetas didácticas de S3. No se usa un checkpoint entrenado nuevo.</td>
+  <td><a href="../../00_NOTAS/historico/DI105_Semana_03_Notas_Avanzadas.pdf">S3 §§1.2.6–1.2.8</a>. <strong>Matemático:</strong> editar primera fila, peso, tasa y etiqueta, inspeccionar los once gradientes.</td>
+</tr>
+<tr>
+  <td><strong>4 · Red de práctica para optimizadores y pérdidas</strong></td>
+  <td>Comparar SGD, RMSprop y Adam con cambios de tasa, pérdidas de clasificación o regresión.</td>
+  <td><code>Semana4/proyecto_optimizadores_perdidas/src/models.py</code> (<code>OptimizerDemo</code>) y cuadernos de la semana.</td>
+  <td>El ejemplo compara reglas y trayectorias, no se requiere un checkpoint operativo común.</td>
+  <td><code>Semana4/contenido_estudiante/00_NOTAS/DI105_Semana_04_Guia_Principal.pdf</code>. <strong>Catalogado</strong>. S3 sirve para probar un paso de SGD, no reemplaza las otras reglas.</td>
+</tr>
+<tr>
+  <td><strong>5 · CNN de dígitos, MLP/CNN de regularización</strong></td>
+  <td>L2, dropout en entrenamiento e inferencia, BatchNorm con lote y estado, formas y parámetros convolucionales.</td>
+  <td><code>Semana5/contenido_estudiante/02_CODIGO/proyecto_cnn_regularizacion/src/models.py</code> y <code>Semana5/proyecto_regularizacion_dropout_batchnorm/src/models.py</code>.</td>
+  <td>Dígitos 8², CNN base y variantes L2, dropout y BatchNorm conservadas en las entregas históricas S5/S6.</td>
+  <td><code>Semana5/contenido_estudiante/00_NOTAS/DI105_Semana_05_Guia_Principal.pdf</code>. <strong>Catalogado</strong>. Un futuro modo compararía activaciones de train/eval y el estado de BatchNorm.</td>
+</tr>
+<tr>
+  <td><strong>6 · Correlación 2D, CNN de dígitos y RX educativas</strong></td>
+  <td>Ventana 2×2, padding, stride, varios canales, filtro compartido, mapas y bloque.</td>
+  <td><code>Semana6/fuente/codigo/ejemplo_01_convolucion_manual.py</code> y proyectos de <code>Semana6/contenido_estudiante/02_CODIGO/</code>.</td>
+  <td>Ejemplo 4×4. Pesos <code>proyecto_aplicado_digitos/modelos/cnn_digits_base.pt</code> y <code>proyecto_aplicado_rx/modelo/pesos_rx.npz</code> de S6.</td>
+  <td><a href="../../00_NOTAS/historico/DI105_Semana_06_Guia_Principal.pdf">S6 caps. 2–4</a>. <strong>Matemático:</strong> seleccionar ventana y sus productos. <strong>Catalogados:</strong> las dos aplicaciones S6; no se importan al laboratorio de S13.</td>
+</tr>
+<tr>
+  <td><strong>7 · LeNet-5, LeNet moderna, AlexNet de referencia y AlexNet Mini</strong></td>
+  <td>Cálculo de max/average pooling, solapamiento y formas, <code>Linear</code> tras convolución, activaciones y Grad-CAM.</td>
+  <td><code>Semana7/fuente/codigo/modelos_semana7.py</code>, <code>datos_digitos.py</code>, <code>experimentos.py</code>, <code>ejemplo_01_pooling_manual.py</code>.</td>
+  <td><code>Semana7/fuente/datos/digits_full.npz</code> (1 797 dígitos), <code>fuente/resultados/{lenet_moderno_digits,alexnet_mini_digits}.pt</code> de S7. AlexNet de referencia en ese código sólo traza formas.</td>
+  <td><a href="../../00_NOTAS/historico/DI105_Semana_07_Guia_Principal.pdf">S7 caps. 2, 4–5</a>. <strong>Matemático y aplicado:</strong> pooling, ambas redes locales con imagen, primer mapa antes de ReLU y logits. No se atribuyen pesos de ImageNet ni Grad-CAM al mapa.</td>
+</tr>
+<tr>
+  <td><strong>7–8 · Atlas de CNN y transferencia</strong></td>
+  <td>Atlas ShapeCNN, SmallCNN, XRNet, VGG-16 y ResNet-50. S8 estudia grupos de capas, suma residual, congelar y ajustar ResNet18, y contraste con inicialización aleatoria.</td>
+  <td><code>Semana7/fuente/latex/DI105_Semana_07_Guia_Principal.tex</code>, <code>Semana8/fuente/codigo/proyecto_transfer_learning_resnet/src/models.py</code>.</td>
+  <td>Atlas no implica checkpoint para cada nombre. S8 sí conserva hormigas/abejas, manifiesto de partición y <code>Semana8/fuente/resultados/transfer_real/{transfer_finetuned,scratch_final}.pt</code>.</td>
+  <td><a href="../../00_NOTAS/historico/DI105_Semana_07_Guia_Principal.pdf">Atlas S7</a>; <code>Semana8/contenido_estudiante/00_NOTAS/DI105_Semana_08_Guia_Principal.pdf</code>. <strong>Catalogado:</strong> la comparación de transferencia conserva su entorno histórico con TorchVision.</td>
+</tr>
+<tr>
+  <td><strong>9 · CNN y detección/biometría</strong></td>
+  <td>TinyDigitsCNN, variantes Fashion base/ancha/MobileNet, detección sintética con clase y caja, clasificación por CNN de manos y huellas, diagnóstico y Grad-CAM.</td>
+  <td><code>Semana9/fuente/codigo/proyecto_clasificacion_deteccion/src/models.py</code>; cuadernos <code>01_cnn_clasificacion</code>, <code>02b_fashion_comparacion</code>, <code>02c_gradcam_interpretacion_cnn</code>, <code>03_clasificacion_y_deteccion</code>, <code>06_biometria_huellas</code> y <code>07_biometria_manos</code>.</td>
+  <td><code>Semana9/fuente/datos/{digits_full,fashion_subset,deteccion_sintetica}.npz</code>, checkpoints <code>tiny_digits_cnn.pt</code>, <code>fashion_base.pt</code>, <code>fashion_ancha.pt</code>, <code>fashion_mobilenet.pt</code>, <code>detector_sintetico.pt</code>; <code>hand_cnn.pt</code> y <code>fingerprint_cnn.pt</code> en los proyectos de biometría S9.</td>
+  <td><code>Semana9/contenido_estudiante/00_NOTAS/DI105_Semana_09_Guia_Principal.pdf</code>. <strong>Catalogado</strong>. Proyección futura: comparar matriz de errores y caja con una sola entrada y su transformación exacta.</td>
+</tr>
+<tr>
+  <td><strong>10 · RNN tanh escalar y vectorial, many-to-one</strong></td>
+  <td>Estados paso a paso, BPTT, gradiente que se desvanece, ventana, persistencia.</td>
+  <td><code>Semana10/fuente/codigo/rnn_s10/{manual,models}.py</code> y prototipo <code>Semana10/proyecto_rnn_vanishing_gradient/src/models.py</code>.</td>
+  <td>Secuencias sintéticas, temperatura UCI y precio de pechuga. <code>Semana10/fuente/resultados/{air_quality_rnn_state_dict,pollo_rnn_state_dict}.pt</code>.</td>
+  <td><a href="../../00_NOTAS/historico/DI105_Semana_10_Guia_Principal.pdf">S10, caso escalar y BPTT</a>. <strong>Matemático:</strong> editar y seguir estado. <strong>Catalogados:</strong> los pesos S10 de pronóstico. Esta versión abre los dos de S11.</td>
+</tr>
+<tr>
+  <td><strong>11 · LSTM y GRU</strong></td>
+  <td>Compuertas, estados y dimensiones. Pronóstico a una hora con ventanas de 12 y escala de entrenamiento. Prototipos LSTM/GRU de clasificación distintos del pronóstico.</td>
+  <td><code>Semana11/contenido_estudiante/02_CODIGO/predecir_guardado.py</code>; prototipos <code>Semana11/proyecto_lstm_gru/src/models.py</code>.</td>
+  <td><code>Semana11/contenido_estudiante/03_DATOS/air_quality_uci.csv</code>, <code>04_MODELOS/{lstm_state_dict,gru_state_dict}.pt</code> y configuración.</td>
+  <td><a href="../../00_NOTAS/historico/DI105_Semana_11_Guia_Principal.pdf">S11 §§1–4</a>. <strong>Matemático y aplicado:</strong> seleccionar compuerta o comparar pronóstico, observado y persistencia.</td>
+</tr>
+<tr>
+  <td><strong>12 · MLP, CNN1D, RNN/LSTM/GRU para memoria</strong></td>
+  <td>Ventanas, recuerdo de una señal, temperatura y métricas comparables en longitudes 6/24/60.</td>
+  <td><code>Semana12/fuente/02_CODIGO/modelos_memoria.py</code> (<code>Regresor</code>).</td>
+  <td><code>Semana12/fuente/06_RESULTADOS/memoria/</code> conserva modelos y predicciones por tarea y longitud, y <code>particiones.npz</code>.</td>
+  <td><code>Semana12/fuente/00_NOTAS/DI105_Semana_12_Guia_Principal.pdf</code>. <strong>Catalogado:</strong> no se duplican los experimentos de memoria.</td>
+</tr>
+<tr>
+  <td><strong>12 · NLP, CBOW, Skip-gram y clasificación</strong></td>
+  <td>Token → ID → embedding, coseno, centro/vecino, clasificación recurrente con tablas conjuntas, congeladas o afinadas.</td>
+  <td><code>Semana12/fuente/02_CODIGO/{predecir_texto,cargar_embeddings,embeddings_texto}.py</code>.</td>
+  <td>Corpus original de 24 frases, dos tablas de Word2Vec y nueve clasificadores recuperados en <code>06_RESULTADOS/texto_s12</code>.</td>
+  <td><a href="../../00_NOTAS/DI105_Semana_13_Guia_Principal.pdf">Guía S13 caps. 1–2</a>. <strong>Aplicado:</strong> tareas ya existentes, con navegación específica para CBOW/Skip-gram.</td>
+</tr>
+<tr>
+  <td><strong>13 · Autoatención, encoder, encoder–decoder y MiniGPT</strong></td>
+  <td>Prototipo con pesos iniciales, nueve casos numéricos, bloque causal pre-LN y tarea autorregresiva. Las variantes encoder y encoder–decoder se estudian, no son checkpoints del curso.</td>
+  <td><code>Semana13/proyecto_atencion_transformers/src/models.py</code>, <code>Semana13/fuente/02_CODIGO/lab_pln/{atencion,transformer,casos_guia,traza_guia}.py</code>.</td>
+  <td><code>03_DATOS/corpus_texto.json</code>, estado S13-v1 en <code>06_RESULTADOS/mini_gpt.pt</code>, 11 645 parámetros.</td>
+  <td><a href="../../00_NOTAS/DI105_Semana_13_Guia_Principal.pdf">Guía caps. 4–6</a>. <strong>Matemático y aplicado:</strong> edición QKV y traza de una inferencia real.</td>
+</tr>
+</tbody>
+</table>
+<p>La adopción inicial prioriza una ruta matemática por grupo y cinco modelos históricos de uso directo (MLP S2, dos CNN S7 y dos recurrentes S11), además del PLN que ya estaba integrado. No se cambió ningún original. La arquitectura exacta y las restricciones se indican antes de ejecutar. Las copias de PDF históricos mantienen su paginación. El <a href="../../01_NOTEBOOKS/04_arquitecturas.ipynb">cuaderno puente</a> verifica ejemplos y modelos portados con un solo entorno. Cuando no se ha creado un video histórico nuevo, la interfaz rotula el enlace como puente a un video de S13 y la explicación histórica sigue en su PDF original.</p>
+</details>
+
+
+</main></body></html>

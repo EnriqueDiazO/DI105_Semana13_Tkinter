@@ -1,0 +1,294 @@
+1
+00:00:00,370 --> 00:00:03,100
+En Atención, abre Autoatención paso a paso.
+
+2
+00:00:03,363 --> 00:00:07,193
+Cargar ejemplo de la guía repone las matrices del caso
+seleccionado.
+
+3
+00:00:07,441 --> 00:00:10,621
+Aquí la célula recibe tiene tres filas y dos rasgos.
+
+4
+00:00:10,904 --> 00:00:15,554
+Los botones numerados seleccionan una operación, no un
+nuevo entrenamiento.
+
+5
+00:00:15,804 --> 00:00:22,754
+En Q, cada fila se transforma para preguntar; en K prepara
+la clave y en V el contenido a mezclar.
+
+6
+00:00:23,803 --> 00:00:26,293
+Abre K y elige la última fila.
+
+7
+00:00:26,577 --> 00:00:31,907
+La fila azul de equis y la columna naranja de la matriz de
+pesos producen una coordenada morada.
+
+8
+00:00:32,190 --> 00:00:33,860
+Paso siguiente lleva a V.
+
+9
+00:00:34,133 --> 00:00:37,643
+Mantén la fila y mira que los números de valor son
+distintos.
+
+10
+00:00:37,887 --> 00:00:41,397
+X es común, pero cada proyección tiene su propia matriz.
+
+11
+00:00:42,393 --> 00:00:45,723
+Abre cuatro, pe, y selecciona fila dos columna tres.
+
+12
+00:00:46,007 --> 00:00:48,397
+La consulta de célula es cero, uno.
+
+13
+00:00:48,663 --> 00:00:50,823
+La clave de recibe es uno, dos.
+
+14
+00:00:51,106 --> 00:00:52,806
+Sus dos productos suman dos.
+
+15
+00:00:53,074 --> 00:00:57,614
+Pe mide compatibilidad previa al escalado, no es una
+probabilidad.
+
+16
+00:00:57,897 --> 00:01:04,467
+El mapa inferior puede mostrar la distribución asociada y
+la selección cambia la fila que se comenta.
+
+17
+00:01:05,470 --> 00:01:07,070
+Paso siguiente llega a ese.
+
+18
+00:01:07,353 --> 00:01:09,133
+Quita Escalar por raíz de d_k.
+
+19
+00:01:09,417 --> 00:01:12,107
+La misma celda ahora vale dos también en ese.
+
+20
+00:01:12,390 --> 00:01:16,520
+Con escala valía aproximadamente uno punto cuarenta y uno.
+
+21
+00:01:16,803 --> 00:01:19,663
+El ancho de la clave es dos, no tres palabras.
+
+22
+00:01:19,947 --> 00:01:25,107
+Volver a marcar la casilla reduce el contraste de
+puntuaciones antes de aplicar softmax.
+
+23
+00:01:26,137 --> 00:01:27,367
+Abre Editar entradas.
+
+24
+00:01:27,640 --> 00:01:29,800
+Equis guarda una fila por posición.
+
+25
+00:01:30,026 --> 00:01:35,176
+Las tres matrices doble u tienen filas de igual ancho y
+dimensiones compatibles.
+
+26
+00:01:35,428 --> 00:01:41,648
+Con números finitos y punto decimal, cambia el uno
+inferior derecho de W_K a dos.
+
+27
+00:01:41,904 --> 00:01:45,454
+Tras Calcular todo, pe de célula hacia recibe sube de dos
+a tres.
+
+28
+00:01:45,737 --> 00:01:47,137
+No cambian cu ni ve.
+
+29
+00:01:47,393 --> 00:01:51,423
+Este editor muestra matrices, no deduce vectores de una
+frase nueva.
+
+30
+00:01:52,470 --> 00:01:54,700
+Escribe una segunda fila incompleta.
+
+31
+00:01:54,983 --> 00:01:59,383
+Se indica que los anchos deben coincidir y se conserva el
+cálculo anterior.
+
+32
+00:01:59,645 --> 00:02:05,455
+Usa espacios para separar columnas y salto de línea para
+cada fila, con hasta ocho por ocho.
+
+33
+00:02:05,705 --> 00:02:09,425
+Puedes cambiar Etiquetas de fila para identificar las
+posiciones.
+
+34
+00:02:09,698 --> 00:02:13,268
+Deben ser tantas palabras separadas por espacios como
+filas.
+
+35
+00:02:13,551 --> 00:02:15,871
+Cambiar la etiqueta no cambia valores.
+
+36
+00:02:16,903 --> 00:02:18,713
+Elige Proyecciones distintas.
+
+37
+00:02:18,957 --> 00:02:23,087
+Se cargan otras matrices, incluidas proyecciones no
+idénticas.
+
+38
+00:02:23,361 --> 00:02:27,571
+Renombro las filas a a, be y ce, sin tocar ningún número.
+
+39
+00:02:27,837 --> 00:02:30,527
+La operación sigue siendo el producto de matrices.
+
+40
+00:02:30,788 --> 00:02:34,688
+No confundas seleccionar otro ejemplo con editar una sola
+coordenada.
+
+41
+00:02:35,670 --> 00:02:41,600
+Restablecer devuelve la etapa inicial, el ejemplo de la
+guía, la escala y la máscara libre.
+
+42
+00:02:41,879 --> 00:02:45,039
+En seis, a, selecciona célula hacia recibe.
+
+43
+00:02:45,314 --> 00:02:50,324
+Se resta el máximo de la fila, se toman exponenciales y se
+divide por su suma.
+
+44
+00:02:50,581 --> 00:02:54,051
+El tercer peso es cerca de cero punto cinco cero tres
+cinco.
+
+45
+00:02:55,070 --> 00:02:57,030
+Cambia sólo Libre a Causal.
+
+46
+00:02:57,270 --> 00:02:59,850
+La tercera clave es futura para célula.
+
+47
+00:03:00,133 --> 00:03:04,503
+Recibe menos infinito antes del softmax y su peso queda en
+cero.
+
+48
+00:03:04,741 --> 00:03:07,081
+Las otras dos pesan cero punto cinco.
+
+49
+00:03:07,356 --> 00:03:10,266
+La fila suma uno entre claves permitidas.
+
+50
+00:03:10,549 --> 00:03:14,249
+La última consulta no cambia porque no tiene claves
+futuras.
+
+51
+00:03:15,970 --> 00:03:18,820
+En siete, zeta, selecciona la segunda fila.
+
+52
+00:03:19,093 --> 00:03:23,983
+Cero punto cinco por uno, dos más cero punto cinco por
+tres, cero da dos, uno.
+
+53
+00:03:24,217 --> 00:03:26,537
+El vector no es una palabra elegida.
+
+54
+00:03:26,821 --> 00:03:33,541
+Más abajo, Visualización alterna a, pesos normalizados, y
+ese, compatibilidades escaladas.
+
+55
+00:03:33,824 --> 00:03:36,314
+Los colores de ambos no comparten su escala.
+
+56
+00:03:37,337 --> 00:03:40,907
+Desplázate hacia abajo si la figura o los enlaces quedan
+fuera.
+
+57
+00:03:41,190 --> 00:03:45,100
+En ese, el mapa muestra puntuaciones de las parejas
+permitidas.
+
+58
+00:03:45,383 --> 00:03:53,153
+En a usa una escala de cero a uno y la línea más gruesa
+señala un mayor peso, no una explicación causal.
+
+59
+00:03:53,437 --> 00:03:57,807
+Puedes seleccionar una celda de la tabla o del mapa para
+inspeccionar una consulta.
+
+60
+00:03:58,837 --> 00:04:03,517
+Intervalo por paso mide de trescientos cincuenta a dos mil
+cuatrocientos milisegundos.
+
+61
+00:04:03,800 --> 00:04:05,390
+Comienza en mil cincuenta.
+
+62
+00:04:05,643 --> 00:04:08,643
+Pongo seiscientos veinte y pulso Reproducir.
+
+63
+00:04:08,884 --> 00:04:11,294
+Los pasos avanzan sin cambiar entradas.
+
+64
+00:04:11,578 --> 00:04:13,588
+Pausar conserva la etapa presente.
+
+65
+00:04:13,871 --> 00:04:17,741
+También navegas con los botones o con Paso anterior y Paso
+siguiente.
+
+66
+00:04:18,003 --> 00:04:21,033
+No confundas el intervalo con una tasa de aprendizaje.

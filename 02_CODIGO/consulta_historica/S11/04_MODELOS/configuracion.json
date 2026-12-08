@@ -1,0 +1,33 @@
+{
+  "tipo_datos": "UCI Air Quality; copia del CSV curado en Semana10",
+  "variable": "temperature_c",
+  "unidades": "grados Celsius",
+  "columnas_entrada": [
+    "temperature_c"
+  ],
+  "objetivo": "temperature_c de la hora siguiente",
+  "ventana": 12,
+  "horizonte": 1,
+  "unidades_ocultas": 16,
+  "cortes_objetivo": [
+    1244,
+    1511
+  ],
+  "media_train": 17.87885856628418,
+  "desv_train": 5.4196953773498535,
+  "semilla": 202611,
+  "epocas_max": 12,
+  "lote": 64,
+  "tasa_adam": 0.01,
+  "criterio": "menor MSE de validación",
+  "versiones": {
+    "python": "3.14.8",
+    "pytorch": "2.14.1+cpu",
+    "numpy": "2.5.3"
+  },
+  "equipo": "Linux-6.8.0-138-generic-x86_64-with-glibc2.35",
+  "mejor_epoca": {
+    "LSTM": 12,
+    "GRU": 10
+  }
+}

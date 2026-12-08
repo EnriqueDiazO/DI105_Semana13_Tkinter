@@ -1,0 +1,218 @@
+1
+00:00:00,370 --> 00:00:03,450
+Abre Convolucionales y Convolución y pooling.
+
+2
+00:00:03,696 --> 00:00:09,086
+Correlación usa una imagen de cuatro por cuatro y un
+filtro de dos por dos sin voltearlo.
+
+3
+00:00:09,324 --> 00:00:11,084
+Pulsa la primera celda.
+
+4
+00:00:11,368 --> 00:00:16,067
+Observa en azul su ventana y en el detalle los productos
+por los coeficientes.
+
+5
+00:00:16,321 --> 00:00:20,611
+Paso uno mueve la ventana un píxel; Relleno cero no agrega
+borde.
+
+6
+00:00:20,894 --> 00:00:25,734
+En los cuadros puedes escribir matrices rectangulares
+finitas con punto decimal.
+
+7
+00:00:26,737 --> 00:00:29,037
+Cambia Paso a dos y recalcula.
+
+8
+00:00:29,320 --> 00:00:33,580
+La ventana salta dos píxeles, y el mapa de salida ahora es
+dos por dos.
+
+9
+00:00:33,863 --> 00:00:38,333
+Selecciona la última celda y observa el nuevo origen de la
+ventana.
+
+10
+00:00:38,617 --> 00:00:41,107
+El filtro y sus coeficientes son los mismos.
+
+11
+00:00:41,347 --> 00:00:43,547
+Paso admite enteros de uno a cuatro.
+
+12
+00:00:44,570 --> 00:00:46,480
+Devuelve primero Paso a uno.
+
+13
+00:00:46,723 --> 00:00:50,613
+A continuación, con el mismo paso, cambia Relleno a uno.
+
+14
+00:00:50,865 --> 00:00:57,165
+El borde de ceros amplía la entrada efectiva y la salida
+pasa de tres por tres a cinco por cinco.
+
+15
+00:00:57,434 --> 00:00:59,834
+Observa los ceros en la ventana de la esquina.
+
+16
+00:01:00,117 --> 00:01:02,517
+Relleno admite cero a dos en Correlación.
+
+17
+00:01:03,503 --> 00:01:09,383
+Cambiar la esquina del filtro de menos uno a uno altera la
+suma de productos sin mover la ventana.
+
+18
+00:01:09,619 --> 00:01:12,289
+En cambio, un paso cero no es válido.
+
+19
+00:01:12,529 --> 00:01:14,959
+Tras Recalcular queda visible el aviso.
+
+20
+00:01:15,242 --> 00:01:20,262
+Puedes seleccionar la misma celda y se conserva el cálculo
+con su ventana anterior.
+
+21
+00:01:20,537 --> 00:01:23,717
+No confundas un dato rechazado con una salida nueva.
+
+22
+00:01:24,737 --> 00:01:26,037
+Selecciona Máximo.
+
+23
+00:01:26,300 --> 00:01:30,250
+Cambia al caso de pooling, con paso dos y relleno
+deshabilitado.
+
+24
+00:01:30,533 --> 00:01:33,803
+Filtro o forma del pooling sólo da el tamaño cuadrado.
+
+25
+00:01:34,050 --> 00:01:36,220
+Sus coeficientes no se multiplican.
+
+26
+00:01:36,470 --> 00:01:40,720
+En la primera ventana, uno, cinco, dos y cuatro producen
+cinco.
+
+27
+00:01:40,985 --> 00:01:45,295
+Las activaciones más altas se conservan sin requerir
+filtros aprendidos.
+
+28
+00:01:46,303 --> 00:01:48,413
+Elige Promedio con la misma ventana.
+
+29
+00:01:48,697 --> 00:01:52,387
+La primera celda cambia a tres, suma doce dividida por
+cuatro.
+
+30
+00:01:52,670 --> 00:01:55,040
+El paso y la forma no cambiaron.
+
+31
+00:01:55,283 --> 00:02:00,803
+Ejemplo de la semana repone los números del modo actual,
+incluidas las matrices y el paso.
+
+32
+00:02:01,086 --> 00:02:04,476
+Notas de pooling S7 enlaza el desarrollo previo.
+
+33
+00:02:06,170 --> 00:02:10,330
+En LeNet y AlexNet Mini, conserva LeNet y el índice cero.
+
+34
+00:02:10,547 --> 00:02:17,894
+Ejecutar modelo toma un dígito local de ocho por ocho,
+divide intensidades por dieciséis y lo amplía a treinta y
+
+35
+00:02:17,894 --> 00:02:19,337
+dos por treinta y dos.
+
+36
+00:02:19,604 --> 00:02:22,874
+Lee el dígito real cero y la predicción cero.
+
+37
+00:02:23,122 --> 00:02:28,272
+La primera convolución de LeNet moderna produce seis mapas
+de veintiocho por veintiocho.
+
+38
+00:02:28,505 --> 00:02:30,805
+La gráfica sólo muestra el mapa cero.
+
+39
+00:02:31,837 --> 00:02:35,207
+Elige AlexNet Mini y ejecuta sin cambiar índice.
+
+40
+00:02:35,476 --> 00:02:40,806
+La primera convolución produce dieciséis mapas de treinta
+y dos por treinta y dos.
+
+41
+00:02:41,081 --> 00:02:44,511
+Usa cinco convoluciones y pooling máximo solapado.
+
+42
+00:02:44,762 --> 00:02:49,022
+Aquí ambos predicen cero, pero sus mapas y logits son
+distintos.
+
+43
+00:02:49,271 --> 00:02:51,591
+El color de los mapas se escala por figura.
+
+44
+00:02:51,864 --> 00:02:55,954
+No son pesos de ImageNet ni una réplica histórica de
+AlexNet.
+
+45
+00:02:57,003 --> 00:03:02,143
+Cambiar el Índice a uno selecciona otra fila, no un dígito
+escrito a mano.
+
+46
+00:03:02,376 --> 00:03:05,886
+El índice válido va de cero a mil setecientos noventa y
+seis.
+
+47
+00:03:06,169 --> 00:03:09,519
+Observa que ahora uno tiene el mayor logit.
+
+48
+00:03:09,803 --> 00:03:14,803
+Los logits no son porcentajes y un acierto no es la
+exactitud del conjunto.
+
+49
+00:03:15,062 --> 00:03:19,192
+No hay carga de imágenes externas ni entrenamiento en esta
+pestaña.

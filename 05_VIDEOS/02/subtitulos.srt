@@ -1,0 +1,234 @@
+1
+00:00:00,370 --> 00:00:05,780
+En Recurrentes, abre RNN y selecciona la tercera fila de
+Traza.
+
+2
+00:00:06,056 --> 00:00:09,976
+Serie equis es uno, cero punto cinco, menos cero punto
+cinco.
+
+3
+00:00:10,231 --> 00:00:18,122
+Los pesos de entrada y de estado son cero punto ocho y
+cero punto cinco, el sesgo cero punto uno y el estado
+
+4
+00:00:18,122 --> 00:00:19,071
+inicial cero.
+
+5
+00:00:19,312 --> 00:00:23,172
+Cada paso suma tres términos y toma la tangente
+hiperbólica.
+
+6
+00:00:23,456 --> 00:00:26,496
+El resultado de un paso alimenta al siguiente.
+
+7
+00:00:27,493 --> 00:00:30,053
+Cambia sólo w_h a cero.
+
+8
+00:00:30,337 --> 00:00:33,957
+En la tercera fila aparece un producto cero por el estado
+previo.
+
+9
+00:00:34,240 --> 00:00:40,410
+Los pasos aún se muestran en orden, pero este modelo
+escalar ya no transmite información por el estado.
+
+10
+00:00:40,658 --> 00:00:45,698
+Puedes ingresar de una a doce observaciones y valores
+finitos con punto decimal.
+
+11
+00:00:45,962 --> 00:00:48,512
+Aquí no estamos midiendo la precisión de una red.
+
+12
+00:00:49,537 --> 00:00:57,357
+En LSTM, equis vale uno, h previo vale cero punto
+veinticinco y ce previo vale cero punto cinco.
+
+13
+00:00:57,640 --> 00:01:00,160
+Entrada y Olvido aplican la sigmoide.
+
+14
+00:01:00,432 --> 00:01:03,222
+Entrada regula cuánto del candidato se escribe.
+
+15
+00:01:03,481 --> 00:01:06,811
+Olvido regula cuánto de la celda previa se conserva.
+
+16
+00:01:07,094 --> 00:01:09,164
+Sus valores están entre cero y uno.
+
+17
+00:01:09,412 --> 00:01:11,572
+No son puntuaciones de una clase.
+
+18
+00:01:12,593 --> 00:01:16,113
+Candidato es contenido propuesto con tangente hiperbólica.
+
+19
+00:01:16,394 --> 00:01:22,354
+En Celda, mira la suma de la memoria anterior por olvido y
+del candidato por entrada.
+
+20
+00:01:22,624 --> 00:01:26,584
+Puedes llegar al mismo cálculo con el botón o
+seleccionando su fila.
+
+21
+00:01:26,839 --> 00:01:30,499
+El número de la columna argumento no siempre es un logit.
+
+22
+00:01:30,782 --> 00:01:34,272
+Aquí es la suma antes de mostrar la nueva memoria.
+
+23
+00:01:35,303 --> 00:01:37,403
+Salida es otra compuerta sigmoide.
+
+24
+00:01:37,677 --> 00:01:42,717
+Oculto multiplica esa compuerta por la tangente
+hiperbólica de la nueva celda.
+
+25
+00:01:43,000 --> 00:01:48,990
+Al cambiar sólo ce previo a cero y pulsar Calcular,
+desaparece su contribución a la mezcla.
+
+26
+00:01:49,263 --> 00:01:53,493
+Las compuertas siguen usando la misma entrada y el mismo h
+previo.
+
+27
+00:01:53,777 --> 00:01:57,557
+No confundas el estado que se expone con la celda que se
+conserva.
+
+28
+00:01:58,603 --> 00:02:01,513
+En GRU no hay campo ce previo.
+
+29
+00:02:01,797 --> 00:02:06,567
+Reinicio regula qué parte de la contribución anterior se
+usa para proponer el Candidato.
+
+30
+00:02:06,823 --> 00:02:08,693
+No pone a cero toda la salida.
+
+31
+00:02:08,976 --> 00:02:16,156
+Observa en la fórmula que se multiplica la contribución
+recurrente antes de aplicar la tangente hiperbólica.
+
+32
+00:02:17,193 --> 00:02:19,543
+Actualización pesa el estado previo.
+
+33
+00:02:19,807 --> 00:02:21,717
+Su complemento pesa el candidato.
+
+34
+00:02:22,000 --> 00:02:26,930
+En Oculto cambia h previo de cero punto veinticinco a cero
+y recalcula.
+
+35
+00:02:27,195 --> 00:02:33,295
+La mezcla cambia y también cambian las propias compuertas
+porque h previo entra en sus fórmulas.
+
+36
+00:02:33,576 --> 00:02:40,466
+En estas celdas elegimos estados escalares, no aprendemos
+pesos ni simulamos toda la serie meteorológica.
+
+37
+00:02:41,503 --> 00:02:48,313
+Abre Pronóstico horario y ejecuta LSTM para el índice del
+objetivo mil quinientos once.
+
+38
+00:02:48,591 --> 00:02:51,371
+La ventana tiene las doce observaciones previas.
+
+39
+00:02:51,633 --> 00:02:57,283
+Se estandariza con los parámetros del entrenamiento, el
+modelo predice y se revierte la escala.
+
+40
+00:02:57,548 --> 00:03:03,818
+En la gráfica los círculos son entradas, triángulo es
+pronóstico y cuadrado valor observado.
+
+41
+00:03:04,064 --> 00:03:06,854
+Persistencia repetiría la última observación.
+
+42
+00:03:07,827 --> 00:03:10,897
+Mantén el índice y cambia a GRU.
+
+43
+00:03:11,174 --> 00:03:14,984
+Sólo después de Ejecutar modelo se carga su propio estado
+guardado.
+
+44
+00:03:15,268 --> 00:03:17,718
+El objetivo y la ventana no cambian.
+
+45
+00:03:17,965 --> 00:03:21,935
+Compara el error en grados, no el color ni una
+probabilidad.
+
+46
+00:03:22,218 --> 00:03:25,338
+Una sola hora no decide la calidad de ambos modelos.
+
+47
+00:03:26,370 --> 00:03:29,160
+Sube el índice del objetivo a mil quinientos doce.
+
+48
+00:03:29,443 --> 00:03:31,523
+Se mueve la ventana una fila.
+
+49
+00:03:31,796 --> 00:03:35,576
+Necesitas un índice entero con doce observaciones
+anteriores.
+
+50
+00:03:35,805 --> 00:03:38,035
+No puedes elegir capas ni tasa aquí.
+
+51
+00:03:38,318 --> 00:03:43,368
+El resultado observado se muestra para comparar, pero no
+entra como observación doce.
+
+52
+00:03:43,648 --> 00:03:48,758
+Para evaluar se necesita el corte de prueba, no mezclar
+horas del ajuste con horas nuevas.
