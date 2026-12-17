@@ -1,0 +1,24 @@
+# Uso:
+#   docker compose up --build          → laboratorio en http://localhost:6080/vnc.html?autoconnect=1&resize=scale
+#   docker compose --profile cuadernos up cuadernos
+#                                      → JupyterLab en http://localhost:8888 (el enlace con token aparece en la terminal)
+services:
+  laboratorio:
+    build: .
+    image: di105-semana13-lab
+    volumes:
+      - .:/lab
+    ports:
+      - "127.0.0.1:6080:6080"
+    shm_size: 256m
+
+  cuadernos:
+    profiles: [cuadernos]
+    image: di105-semana13-lab
+    build: .
+    volumes:
+      - .:/lab
+    ports:
+      - "127.0.0.1:8888:8888"
+    command: ["python", "-m", "jupyterlab", "--ip=0.0.0.0", "--port=8888", "--no-browser",
+              "--ServerApp.root_dir=/lab"]

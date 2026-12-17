@@ -8,6 +8,18 @@ Clona o descarga el repositorio completo. Si lo descargaste como ZIP, extráelo 
 
 Usa **CPython 3.14 de 64 bits con Tcl/Tk** y un escritorio gráfico. En Windows, conserva el componente Tcl/Tk al instalar Python. En Linux, si el intérprete no tiene Tk, instala el soporte Tcl/Tk de esa misma distribución de Python. Tkinter no se instala con pip.
 
+### Opción sin instalar Python · Docker
+
+Si prefieres no instalar Python ni Tcl/Tk, usa [Docker Desktop](https://www.docker.com/products/docker-desktop/) (Windows, macOS o Linux). Desde la carpeta que contiene este README:
+
+```bash
+docker compose up --build
+```
+
+La primera vez descarga e instala las dependencias (unos minutos). Después abre en el navegador <http://localhost:6080/vnc.html?autoconnect=1&resize=scale>: verás la ventana del laboratorio dentro de la página. El código, los datos y los pesos se leen directamente de esta carpeta, así que no hay que reconstruir la imagen al actualizar el repositorio. Para cerrar, usa Ctrl+C en la terminal o `docker compose down`.
+
+Los cuadernos también pueden abrirse en el contenedor con `docker compose --profile cuadernos up cuadernos`. JupyterLab queda en <http://localhost:8888> y el enlace con su token aparece en la terminal. Los botones de **Material** que abren PDF o MP4 no tienen visor dentro del contenedor: abre esos archivos desde tu equipo, en la misma carpeta.
+
 ### Linux
 
 ```bash
