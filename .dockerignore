@@ -1,0 +1,7 @@
+# La imagen sólo necesita los requisitos y el script de arranque;
+# el resto del repositorio se monta como volumen.
+*
+!requirements.txt
+!02_CODIGO/requirements.txt
+!02_CODIGO/requirements-notebooks.txt
+!docker/iniciar.sh
