@@ -1,3 +1,6 @@
-# Misma versión pública del curso; rueda CPU para Linux y Windows compatibles.
+# Misma versión pública del curso.
+# Linux y Windows (x86-64): rueda CPU del índice de PyTorch.
+# macOS (Apple Silicon e Intel): la rueda de PyPI; allí no existe la etiqueta +cpu.
 --extra-index-url https://download.pytorch.org/whl/cpu
-torch==2.14.1+cpu
+torch==2.14.1+cpu; sys_platform != "darwin"
+torch==2.14.1; sys_platform == "darwin"
