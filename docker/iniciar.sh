@@ -8,8 +8,11 @@ if [ ! -f /lab/02_CODIGO/abrir_laboratorio.py ]; then
   exit 1
 fi
 
-Xvfb "$DISPLAY" -screen 0 "$RESOLUCION" -nolisten tcp >/dev/null 2>&1 &
+# Si el contenedor se reinicia, quedan el bloqueo y el socket de la sesión anterior.
 pantalla="/tmp/.X11-unix/X${DISPLAY#:}"
+rm -f "/tmp/.X${DISPLAY#:}-lock" "$pantalla"
+
+Xvfb "$DISPLAY" -screen 0 "$RESOLUCION" -nolisten tcp >/dev/null 2>&1 &
 i=0
 while [ ! -e "$pantalla" ]; do
   i=$((i + 1))
