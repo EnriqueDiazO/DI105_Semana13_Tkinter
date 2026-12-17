@@ -6,7 +6,7 @@ Repositorio independiente del laboratorio de Arquitectura de Redes Neuronales Pr
 
 Clona o descarga el repositorio completo. Si lo descargaste como ZIP, extráelo primero. Abre una terminal en la carpeta que contiene este README, el archivo requirements.txt y la carpeta 02_CODIGO. No muevas por separado el lanzador ni las carpetas numeradas.
 
-Usa **CPython 3.14 de 64 bits con Tcl/Tk** y un escritorio gráfico. En Windows, conserva el componente Tcl/Tk al instalar Python. En Linux, si el intérprete no tiene Tk, instala el soporte Tcl/Tk de esa misma distribución de Python. Tkinter no se instala con pip.
+Usa **CPython 3.14 de 64 bits con Tcl/Tk** y un escritorio gráfico. En Windows, conserva el componente Tcl/Tk al instalar Python. En macOS, usa el instalador de [python.org](https://www.python.org/downloads/macos/), que ya incluye Tcl/Tk. En Linux, si el intérprete no tiene Tk, instala el soporte Tcl/Tk de esa misma distribución de Python. Tkinter no se instala con pip.
 
 ### Linux
 
@@ -17,6 +17,19 @@ python3.14 -m venv .venv
 .venv/bin/python 02_CODIGO/abrir_laboratorio.py
 ```
 
+### macOS · Terminal
+
+Sirve para Apple Silicon (M1–M4) e Intel. `requirements.txt` elige la rueda de PyTorch adecuada para Mac.
+
+```bash
+python3.14 -m venv .venv
+.venv/bin/python -m tkinter
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python 02_CODIGO/abrir_laboratorio.py
+```
+
+Si `python3.14` no existe, instala Python 3.14 desde python.org y abre una terminal nueva. Si usas Homebrew, instala también su soporte de Tk (`brew install python-tk@3.14`); sin él, `-m tkinter` falla con `No module named '_tkinter'`. La primera vez que el laboratorio abre un PDF o un video, macOS puede pedir permiso para la carpeta Documentos o Descargas.
+
 ### Windows · PowerShell
 
 ```powershell
@@ -25,6 +38,8 @@ py -3.14 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe 02_CODIGO/abrir_laboratorio.py
 ```
+
+Si `py -3.14` responde que no encuentra esa versión, instala Python 3.14 (64 bits) desde python.org o con `winget install --id Python.Python.3.14 -e`, y abre una PowerShell nueva. Estos comandos llaman directamente a `python.exe`, así que no necesitas activar el entorno ni cambiar la política de ejecución de scripts. En equipos Windows con procesador ARM, PyTorch no publica la rueda CPU para ARM64: usa Python x64 (emulado) o la opción Docker. Con escalado de pantalla de 125 % o más, el laboratorio ajusta su tamaño para que el texto no se vea borroso.
 
 Cierra la ventana de prueba de Tkinter antes de continuar con pip. La instalación necesita conexión a PyPI y al índice CPU de PyTorch. Una vez instaladas las dependencias, los cálculos, las notas y los videos funcionan localmente. El botón **Artículo original (web)** y los enlaces bibliográficos externos sí requieren conexión. No necesitas una GPU ni herramientas de edición.
 
