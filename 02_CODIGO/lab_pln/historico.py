@@ -6,6 +6,7 @@ from torch.nn import functional as F
 
 from .rutas import PESOS_S12, RAIZ, huella
 from .texto import codificar, tokenizar
+from . import validacion
 
 TIPOS = {"RNN": nn.RNN, "LSTM": nn.LSTM, "GRU": nn.GRU}
 MODOS = ("conjunta", "local_congelada", "local_afinada")
@@ -45,7 +46,12 @@ def _meta(ruta, nombre, lugar):
 @lru_cache(maxsize=12)
 def _cargar(ruta):
     huella(ruta)
-    return torch.load(ruta, map_location="cpu", weights_only=True)
+    datos = validacion.cargar_pesos(ruta)
+    if ruta.name.startswith("clasificador_"):
+        validacion.clasificador(datos, ruta.name)
+    else:
+        validacion.tabla(datos, ruta.name)
+    return datos
 
 
 @lru_cache(maxsize=9)
