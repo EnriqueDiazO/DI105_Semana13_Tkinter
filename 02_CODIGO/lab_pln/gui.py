@@ -13,6 +13,8 @@ from .componentes import LienzoDesplazable, enlaces, ver
 from .exportacion import exportar
 from .inferencia import (Cancelado, EJEMPLOS, GPT_ENTRENADO, MODELOS,
                          demo_original, didactica, ejecutar)
+from .ayuda import ayuda
+from .responsivo import activar as activar_responsivo, pestanas
 from .rutas import RAIZ
 
 AZUL, AZUL_OSCURO, TINTA = "#4b4dff", "#302ab1", "#101b33"
@@ -72,6 +74,7 @@ class Laboratorio:
         self.tick_id = None
         self.cerrado = False
         self._estilo()
+        activar_responsivo(root)
         root.title("Laboratorio Interactivo de Arquitecturas de Redes Neuronales Profundas — DI105")
         root.geometry("1220x835")
         root.minsize(870, 620)
@@ -97,8 +100,10 @@ class Laboratorio:
             self.secciones.add(f, text=nombre)
             self.paginas[nombre] = f
 
+        pestanas(self.secciones)
         self.tabs = ttk.Notebook(self.paginas["PLN"])
         self.tabs.pack(fill="both", expand=True)
+        pestanas(self.tabs)
         self.apps, self.rep, self.contexto, self.lab, self.via = [
             self._pestana(n) for n in ("Aplicaciones de PLN", "Tokenización y embeddings", "CBOW / Skip-gram",
                                        "Trazas del prototipo y MiniGPT", "Recorrido original")]
@@ -294,13 +299,16 @@ class Laboratorio:
         linea.pack(fill="x", pady=(8, 4))
         self.tarea = tk.StringVar(value=next(iter(MODELOS)))
         self.modelo = tk.StringVar()
-        self._combo(linea, self.tarea, list(MODELOS), 30, self._cambiar_tarea).pack(side="left")
-        self.sel_modelo = self._combo(linea, self.modelo, (), 28, self._opciones)
+        ayuda(self._combo(linea, self.tarea, list(MODELOS), 30, self._cambiar_tarea),
+              "Qué quieres que haga el modelo con tu texto.").pack(side="left")
+        self.sel_modelo = ayuda(self._combo(linea, self.modelo, (), 28, self._opciones),
+                                "Pesos ya entrenados que se cargan al ejecutar. No se entrena nada.")
         self.sel_modelo.pack(side="left", padx=9)
         self.extra = ttk.Frame(linea)
         ttk.Label(self.extra, text="Máx. nuevos").pack(side="left", padx=(0, 5))
         self.pasos = tk.IntVar(value=6)
-        ttk.Spinbox(self.extra, from_=1, to=12, width=4, textvariable=self.pasos).pack(side="left")
+        ayuda(ttk.Spinbox(self.extra, from_=1, to=12, width=4, textvariable=self.pasos),
+              "Tokens nuevos como máximo (1 a 12). La generación se detiene antes si sale <EOS>.").pack(side="left")
         self.ayuda = tk.StringVar()
         ttk.Label(f, textvariable=self.ayuda, wraplength=790, foreground=MUTED).pack(anchor="w")
         self.entrada = tk.Text(f, height=3, wrap="word", padx=10, pady=7,
@@ -314,16 +322,21 @@ class Laboratorio:
         self.entrada.bind("<Escape>", lambda _e: self.cancelar())
         cmds = ttk.Frame(f)
         cmds.pack(fill="x", pady=(0, 8))
-        ttk.Button(cmds, text="Cargar ejemplo", command=self.cargar_ejemplo).pack(side="left")
+        ayuda(ttk.Button(cmds, text="Cargar ejemplo", command=self.cargar_ejemplo),
+              "Escribe el ejemplo de la guía para la tarea y el modelo elegidos.").pack(side="left")
         self.boton_ejecutar = ttk.Button(cmds, text="Ejecutar", command=self.iniciar, style="Accent.TButton")
-        self.boton_ejecutar.pack(side="left", padx=6)
+        ayuda(self.boton_ejecutar, "Calcula en la CPU con los pesos locales.").pack(side="left", padx=6)
         self.boton_cancelar = ttk.Button(cmds, text="Cancelar", command=self.cancelar, state="disabled")
-        self.boton_cancelar.pack(side="left")
-        ttk.Button(cmds, text="Limpiar", command=self.limpiar).pack(side="left", padx=6)
+        ayuda(self.boton_cancelar, "Detiene el cálculo al terminar el paso actual; "
+                                   "el resultado anterior se conserva.").pack(side="left")
+        ayuda(ttk.Button(cmds, text="Limpiar", command=self.limpiar),
+              "Borra la entrada y el resultado.").pack(side="left", padx=6)
         ttk.Label(cmds, text=("⌘" if sys.platform == "darwin" else "Ctrl") + "+Enter ejecuta · Esc cancela",
                   style="Hint.TLabel").pack(side="left", padx=(4, 0))
-        ttk.Button(cmds, text="Exportar JSON", command=self._dialogo_exportar).pack(side="right")
-        ttk.Button(cmds, text="Ver código y procedencia", command=self.procedencia).pack(side="right", padx=6)
+        ayuda(ttk.Button(cmds, text="Exportar JSON", command=self._dialogo_exportar),
+              "Guarda el último resultado, con su procedencia, en un archivo JSON UTF-8.").pack(side="right")
+        ayuda(ttk.Button(cmds, text="Ver código y procedencia", command=self.procedencia),
+              "Checkpoint, SHA-256, código y cuaderno que produjeron el resultado.").pack(side="right", padx=6)
         enlaces(f,self,"Guía S13 · cap. 2 y §§6.1, 6.5",video="01",notebook="01_aplicaciones",
                 codigo="02_CODIGO/lab_pln/inferencia.py")
         self.resultados = self._texto(f, 11)
@@ -757,7 +770,8 @@ VARIANTES
             ("Ruta de estudio", "00_EMPIEZA_AQUI.svg"),
             ("Referencias", "08_FUENTES/REFERENCIAS.md"),
         ]:
-            ttk.Button(inicial, text=label, command=lambda r=ruta: self._recurso(r)).pack(side="left", padx=(0, 7))
+            ayuda(ttk.Button(inicial, text=label, command=lambda r=ruta: self._recurso(r)),
+                  "Abre " + ruta).pack(side="left", padx=(0, 7))
         for (nom, path) in [("01 · Aplicaciones", "01_aplicaciones"), ("02 · Atención", "02_atencion"),
                             ("03 · MiniGPT", "03_mini_gpt")]:
             ttk.Button(inicial, text="Notebook " + nom, command=lambda p=path: self._recurso(
@@ -769,15 +783,17 @@ VARIANTES
             ("Inventario histórico","02_INVENTARIO_ARQUITECTURAS.svg"),
             ("Guía por escena","01_COBERTURA_GUIA_VIDEOS.svg"),
         ]:
-            ttk.Button(extra,text=titulo,command=lambda r=ruta:self._recurso(r)).pack(side="left",padx=(0,7))
+            ayuda(ttk.Button(extra,text=titulo,command=lambda r=ruta:self._recurso(r)),
+                  "Abre "+ruta).pack(side="left",padx=(0,7))
         for numero, tema in VIDEOS:
             fila = ttk.Frame(f)
             fila.pack(fill="x", pady=4)
             ttk.Label(fila, text=f"{numero}   {tema}", width=55, wraplength=420,
                       justify="left").pack(side="left")
             for nom, basename in (("Video", "video_final.mp4"), ("Notas", "notas.pdf"), ("Subtítulos", "subtitulos.srt")):
-                ttk.Button(fila, text=nom, command=lambda r=f"05_VIDEOS/{numero}/{basename}":
-                           self._recurso(r)).pack(side="left", padx=3)
+                ruta = f"05_VIDEOS/{numero}/{basename}"
+                ayuda(ttk.Button(fila, text=nom, command=lambda r=ruta: self._recurso(r)),
+                      "Abre " + ruta).pack(side="left", padx=3)
         ttk.Button(f, text="Foro · Ventajas de la atención frente a RNN",
                    command=lambda: self._recurso("FORO.md")).pack(anchor="w", pady=6)
         ttk.Button(f, text="Artículo original (web)",

@@ -87,8 +87,10 @@ def enlaces(parent, app, seccion, *, notas=GUIA, video="03",
         ("Consultar código", codigo),
         ("Abrir notebook", notebook if "/" in notebook else f"01_NOTEBOOKS/{notebook}.ipynb"),
     ]
+    from .ayuda import ayuda
     for t, p in datos:
-        ttk.Button(f, text=t, command=lambda p=p: app._recurso(p)).pack(side="left", padx=(0, 5))
+        ayuda(ttk.Button(f, text=t, command=lambda p=p: app._recurso(p)),
+              "Abre " + p).pack(side="left", padx=(0, 5))
     return f
 
 
