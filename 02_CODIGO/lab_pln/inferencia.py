@@ -10,6 +10,7 @@ from .historico import CLASIFICADORES, TABLAS, clasificar, word2vec
 from .rutas import GPT, RAIZ, huella
 from .texto import codificar
 from .transformer import Config, MiniGPT
+from . import validacion
 
 GPT_ENTRENADO = "MiniGPT · entrenado"
 GPT_ALEATORIO = "MiniGPT · sin entrenar"
@@ -37,6 +38,8 @@ def _comprobar(evento):
 
 
 def ejecutar(tarea, texto, modelo, pasos=6, cancelar: Event | None = None, progreso=None):
+    if not isinstance(texto, str):
+        raise ValueError("La entrada debe ser texto.")
     if tarea not in MODELOS or modelo not in MODELOS[tarea]:
         raise ValueError("Modelo o tarea no disponible.")
     _comprobar(cancelar)
@@ -91,7 +94,8 @@ def demo_original():
 @cache
 def _gpt(entrenado):
     huella(GPT)
-    obj = torch.load(GPT, map_location="cpu", weights_only=True)
+    obj = validacion.cargar_pesos(GPT)
+    validacion.gpt(obj, GPT.name)
     with torch.random.fork_rng(devices=[]):
         torch.manual_seed(obj["semilla"])
         red = MiniGPT(Config(**obj["config"]))
@@ -102,7 +106,7 @@ def _gpt(entrenado):
 
 @torch.inference_mode()
 def generar(texto, modelo, pasos, cancelar=None, progreso=None):
-    if not isinstance(pasos, int) or not 1 <= pasos <= 12:
+    if isinstance(pasos, bool) or not isinstance(pasos, int) or not 1 <= pasos <= 12:
         raise ValueError("Pide entre 1 y 12 tokens nuevos.")
     if modelo not in (GPT_ENTRENADO, GPT_ALEATORIO):
         raise ValueError("MiniGPT: modelo no disponible.")
