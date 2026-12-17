@@ -90,7 +90,7 @@ class Bloque:
         self.det=None
         if j in (2,5,10,13):
             t=cg.posicion_residual()["LN"] if j==13 else b[{2:"LN1",5:"LN2",10:"LNf"}[j]]
-            ver(f, self.p.get()+" · μ y σ² por fila, y = γ ⊙ (x − μ) / √(σ² + ε) + β", fuerte=True)
+            ver(f, self.p.get()+r" · $\mu$ y $\sigma^2$ por fila, $y = \gamma \odot \dfrac{x - \mu}{\sqrt{\sigma^2 + \varepsilon}} + \beta$", fuerte=True)
             if j==13:
                 ver(f, "Guía §5.3. Una fila de cuatro características después de sumar posición y rama residual. "
                        "Aquí γ y β no son neutros. Selecciona una coordenada para ver sus efectos.")
@@ -112,26 +112,26 @@ class Bloque:
 
         at=b["at"]
         tabla={
-            0: ("E[i] = tabla[ID_i]", "Cada fila recupera un vector. La tabla de tokens y la de posiciones son distintas.",
+            0: (r"$E[i] = \mathrm{tabla}[\mathrm{ID}_i]$", "Cada fila recupera un vector. La tabla de tokens y la de posiciones son distintas.",
                 (("E",b["E"]),)),
-            1: ("X = E + P", "P depende de la posición, no del ID del token. Observa la suma coordenada a coordenada.",
+            1: (r"$X = E + P$", "P depende de la posición, no del ID del token. Observa la suma coordenada a coordenada.",
                 (("E",b["E"]),("P",b["pos"]),("X",b["X"]))),
-            3: ("Q,K,V = LN₁(X)W + b   ·   A = softmax(S + M)   ·   Z = AV",
+            3: (r"$Q,K,V = \mathrm{LN}_1(X)\,W + b \quad\cdot\quad A = \mathrm{softmax}(S + M) \quad\cdot\quad Z = A V$",
                 "Una cabeza en este ejemplo. MiniGPT concatena tres antes de proyectar. Recorre las dos cabezas del caso 4 para ver esa mezcla.",
                 (("Q",at["Q"]),("K",at["K"]),("V",at["V"]),("A",at["A"]),("Z",at["Z"]))),
-            4: ("U = X + (ZW_O + b_O)", "Se suma la rama de atención a X, no a su versión normalizada.",
+            4: (r"$U = X + (Z W_O + b_O)$", "Se suma la rama de atención a X, no a su versión normalizada.",
                 (("X",b["X"]),("rama",b["rama"]),("U",b["U"]))),
-            6: ("H = LN₂(U) W₁ + b₁","La misma primera capa se aplica a cada posición por separado.",
+            6: (r"$H = \mathrm{LN}_2(U)\,W_1 + b_1$","La misma primera capa se aplica a cada posición por separado.",
                 (("LN₂",b["LN2"]["salida"]),("W₁",b["W1"]),("b₁",b["b1"]),("H",b["H"]))),
-            7: ("G = GELU(H) = H Φ(H)", "Φ es la distribución acumulada normal estándar. Cada entrada se activa por separado.",
+            7: (r"$G = \mathrm{GELU}(H) = H\,\Phi(H)$", "Φ es la distribución acumulada normal estándar. Cada entrada se activa por separado.",
                 (("H",b["H"]),("G",b["G"]))),
-            8: ("F = G W₂ + b₂", "La segunda capa devuelve el ancho de la entrada. No se mezclan posiciones.",
+            8: (r"$F = G\,W_2 + b_2$", "La segunda capa devuelve el ancho de la entrada. No se mezclan posiciones.",
                 (("G",b["G"]),("W₂",b["W2"]),("b₂",b["b2"]),("F",b["F"]))),
-            9: ("Y = U + F","El segundo residual conserva U y añade la contribución de la FFN.",
+            9: (r"$Y = U + F$","El segundo residual conserva U y añade la contribución de la FFN.",
                 (("U",b["U"]),("F",b["F"]),("Y",b["Y"]))),
-            11: ("ℓ = LNf(Y) W_vocab + b_vocab","Cada posición pasa del espacio interno a cuatro logits. No son probabilidades.",
+            11: (r"$\ell = \mathrm{LN}_f(Y)\,W_{\mathrm{vocab}} + b_{\mathrm{vocab}}$","Cada posición pasa del espacio interno a cuatro logits. No son probabilidades.",
                  (("LNf",b["LNf"]["salida"]),("W_vocab",b["W_vocab"]),("b_vocab",b["b_vocab"]),("ℓ",b["logits"]))),
-            12: ("p = softmax_vocab(ℓ)   ·   L = −log p[y]",
+            12: (r"$p = \mathrm{softmax}_{\mathrm{vocab}}(\ell) \quad\cdot\quad L = -\log p[y]$",
                  "Columnas PAD, BOS, «la», EOS. Los dos objetivos son «la» y EOS. Un tercer objetivo PAD se ignora.",
                  (("ℓ",b["logits"]),("p",b["p"]))),
         }
