@@ -71,6 +71,17 @@ Consulta la [matriz de controles con minutos y apartados](MATRIZ_CONTROLES_SEMAN
 
 <!-- fin-videoteca -->
 
+## Pruebas automáticas
+
+La carpeta `tests` contiene pruebas de ejemplo con [pytest](https://docs.pytest.org/): reglas de tokenización, normalización de la atención y la máscara causal, la primera comprobación de este README y una predicción del MiniGPT con los pesos publicados. No entrenan ni usan la red. Desde la raíz:
+
+```bash
+.venv/bin/python -m pip install -r requirements-dev.txt
+.venv/bin/python -m pytest
+```
+
+En PowerShell, usa `.\.venv\Scripts\python.exe` en lugar de `.venv/bin/python`. Para añadir una prueba, crea un archivo `tests/test_<tema>.py` con funciones `test_…`; `pytest.ini` ya hace que `lab_pln` se pueda importar.
+
 ## Procedencia
 
 Los materiales, datos y modelos conservan su atribución original. Consulta [fuentes y condiciones de uso](08_FUENTES/REFERENCIAS.md) y el [inventario de modelos locales](06_RESULTADOS/MODELOS.md).
