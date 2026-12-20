@@ -121,12 +121,14 @@ class Laboratorio:
         ttk.Label(pie, textvariable=self.estado, foreground=MUTED, wraplength=900,
                   justify="left").pack(side="left")
         # Fórmulas accesibles (componentes.formula_accesible): la descripción se ve aquí.
-        root.bind_all("<<FormulaEnfocada>>", lambda e: self.estado.set(
-            f"Fórmula: {e.widget.descripcion}  ·  Intro: escuchar  ·  Ctrl+C: copiar"), add="+")
-        root.bind_all("<<FormulaCopiada>>", lambda e: self.estado.set(
-            "Descripción copiada al portapapeles."), add="+")
-        root.bind_all("<<FormulaSinVoz>>", lambda e: self.estado.set(
-            "No hay voz del sistema disponible; la descripción se copió al portapapeles."), add="+")
+        avisos = {
+            "<<FormulaEnfocada>>": "Fórmula: {descripcion}  ·  Intro: escuchar  ·  Ctrl+C: copiar",
+            "<<FormulaCopiada>>": "Descripción copiada al portapapeles.",
+            "<<FormulaSinVoz>>": "No hay voz del sistema disponible; la descripción se copió al portapapeles.",
+        }
+        for evento, aviso in avisos.items():
+            root.bind_all(evento, lambda e, aviso=aviso: self.estado.set(
+                aviso.format(descripcion=getattr(e.widget, "descripcion", ""))), add="+")
         self.barra = ttk.Progressbar(pie, mode="indeterminate", length=100)
         self.barra.pack(side="right")
         self.tick_id = root.after(35, self._consultar)

@@ -32,6 +32,19 @@ def ver(parent, texto, *, ancho=970, fuerte=False):
     return w
 
 
+_COPIAR = ("<Control-c>", "<Command-c>") if sys.platform == "darwin" else ("<Control-c>",)
+_MENU = ("<Button-3>", "<Shift-F10>") + (("<Button-2>",) if sys.platform == "darwin" else ())
+# Acción → secuencias de Tk. Para cambiar un atajo basta con editar esta tabla.
+TECLAS_FORMULA = {
+    "enfocar": ("<FocusIn>",),
+    "desenfocar": ("<FocusOut>",),
+    "clic": ("<Button-1>",),
+    "leer": ("<Return>", "<KP_Enter>", "<space>", "<F2>"),
+    "copiar": _COPIAR,
+    "menu": _MENU,
+}
+
+
 def formula_accesible(w, texto):
     """Hace que una fórmula se alcance con Tab y se pueda escuchar o copiar.
 
@@ -59,9 +72,10 @@ def formula_accesible(w, texto):
         return "break"
 
     menu = tk.Menu(w, tearoff=False)
-    menu.add_command(label="Leer en voz alta", accelerator="Intro", command=leer)
-    menu.add_command(label="Copiar descripción", command=copiar)
-    menu.add_command(label="Copiar LaTeX", command=lambda: copiar(que="latex"))
+    for etiqueta, atajo, orden in (("Leer en voz alta", "Intro", leer),
+                                   ("Copiar descripción", "", copiar),
+                                   ("Copiar LaTeX", "", lambda: copiar(que="latex"))):
+        menu.add_command(label=etiqueta, accelerator=atajo, command=orden)
 
     def abrir_menu(e):
         w.focus_set()
@@ -74,18 +88,17 @@ def formula_accesible(w, texto):
         w.configure(relief="solid")
         w.event_generate("<<FormulaEnfocada>>")
 
-    w.bind("<FocusIn>", enfocar)
-    w.bind("<FocusOut>", lambda _e: w.configure(relief="flat"))
-    w.bind("<Button-1>", lambda _e: w.focus_set())
-    for tecla in ("<Return>", "<KP_Enter>", "<space>", "<F2>"):
-        w.bind(tecla, leer)
-    for tecla in ("<Control-c>", "<Command-c>") if sys.platform == "darwin" else ("<Control-c>",):
-        w.bind(tecla, copiar)
-    for tecla in ("<Button-3>", "<Shift-F10>", "<App>") + (("<Button-2>",) if sys.platform == "darwin" else ()):
-        try:
-            w.bind(tecla, abrir_menu)
-        except tk.TclError:  # <App> no existe en todas las plataformas
-            pass
+    acciones = {
+        "enfocar": enfocar,
+        "desenfocar": lambda _e: w.configure(relief="flat"),
+        "clic": lambda _e: w.focus_set(),
+        "leer": leer,
+        "copiar": copiar,
+        "menu": abrir_menu,
+    }
+    for accion, teclas in TECLAS_FORMULA.items():
+        for tecla in teclas:
+            w.bind(tecla, acciones[accion])
     return w
 
 

@@ -4,7 +4,6 @@ import re
 import tkinter as tk
 
 import pytest
-
 from lab_pln import componentes, latex, lectura
 
 CODIGO = __import__("pathlib").Path(latex.__file__).parent
@@ -29,8 +28,8 @@ def test_cada_formula_de_la_interfaz_tiene_descripcion_sin_marcas(texto):
 
 @pytest.mark.parametrize("latex_, esperado", [
     (r"y = \gamma \odot \dfrac{x - \mu}{\sqrt{\sigma^2 + \varepsilon}} + \beta",
-     "y igual a gamma elemento a elemento por la fracción con numerador x menos mu y denominador "
-     "la raíz cuadrada de sigma al cuadrado más épsilon, fin de la raíz, fin de la fracción, más beta"),
+     ("y igual a gamma elemento a elemento por la fracción con numerador x menos mu y denominador "
+     "la raíz cuadrada de sigma al cuadrado más épsilon, fin de la raíz, fin de la fracción, más beta")),
     (r"S = P\,/\,\sqrt{d_k}", "S igual a P entre la raíz cuadrada de d sub k"),
     (r"\frac{1}{n}", "la fracción con numerador 1 y denominador n, fin de la fracción"),
     (r"P = Q\,K^{\top}", "P igual a Q por K transpuesta"),
