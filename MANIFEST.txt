@@ -36,6 +36,7 @@
 02_CODIGO/lab_pln/antecedentes/manual_s10.py
 02_CODIGO/lab_pln/antecedentes/modelos_semana7.py
 02_CODIGO/lab_pln/atencion.py
+02_CODIGO/lab_pln/ayuda.py
 02_CODIGO/lab_pln/casos_guia.py
 02_CODIGO/lab_pln/componentes.py
 02_CODIGO/lab_pln/demo_original_s13.py
@@ -45,6 +46,7 @@
 02_CODIGO/lab_pln/historico_ops.py
 02_CODIGO/lab_pln/inferencia.py
 02_CODIGO/lab_pln/latex.py
+02_CODIGO/lab_pln/responsivo.py
 02_CODIGO/lab_pln/rutas.py
 02_CODIGO/lab_pln/texto.py
 02_CODIGO/lab_pln/transformer.py
@@ -147,4 +149,5 @@ requirements-dev.txt
 requirements.txt
 tests/test_latex.py
 tests/test_modelos.py
+tests/test_responsivo.py
 tests/test_texto.py

@@ -13,6 +13,8 @@ from .componentes import LienzoDesplazable, enlaces, ver
 from .exportacion import exportar
 from .inferencia import (Cancelado, EJEMPLOS, GPT_ENTRENADO, MODELOS,
                          demo_original, didactica, ejecutar)
+from .ayuda import ayuda
+from .responsivo import activar as activar_responsivo, pestanas
 from .rutas import RAIZ
 
 AZUL, AZUL_OSCURO, TINTA = "#4b4dff", "#302ab1", "#101b33"
@@ -23,6 +25,7 @@ MONO = "Consolas" if sys.platform == "win32" else "DejaVu Sans Mono"
 MODO_MANUAL = "Ejemplo numérico didáctico"
 MODO_ORIGINAL = "Prototipo S13 · sin entrenar"
 MODO_FORWARD = "Último MiniGPT ejecutado"
+LAVANDA, LAVANDA_CLARA = "#e1e5f7", "#eef0fb"  # estados de paso y pulsado
 AYUDA = {
     "Clasificación temática": "Una frase → biología o astronomía. Las dos clases son forzadas.",
     "Similitud léxica": "Una palabra → cinco vecinos. Dos palabras → su coseno. Sólo vocabulario conocido.",
@@ -71,6 +74,7 @@ class Laboratorio:
         self.tick_id = None
         self.cerrado = False
         self._estilo()
+        activar_responsivo(root)
         root.title("Laboratorio Interactivo de Arquitecturas de Redes Neuronales Profundas — DI105")
         root.geometry("1220x835")
         root.minsize(870, 620)
@@ -96,8 +100,10 @@ class Laboratorio:
             self.secciones.add(f, text=nombre)
             self.paginas[nombre] = f
 
+        pestanas(self.secciones)
         self.tabs = ttk.Notebook(self.paginas["PLN"])
         self.tabs.pack(fill="both", expand=True)
+        pestanas(self.tabs)
         self.apps, self.rep, self.contexto, self.lab, self.via = [
             self._pestana(n) for n in ("Aplicaciones de PLN", "Tokenización y embeddings", "CBOW / Skip-gram",
                                        "Trazas del prototipo y MiniGPT", "Recorrido original")]
@@ -119,8 +125,8 @@ class Laboratorio:
         pie.pack(side="bottom", fill="x", before=self.secciones)
         self.estado = tk.StringVar(value="Listo · CPU local · No se entrena ni se descarga al abrir")
         ttk.Label(pie, textvariable=self.estado, foreground=MUTED).pack(side="left")
+        # La barra sólo se muestra mientras hay un cálculo en curso.
         self.barra = ttk.Progressbar(pie, mode="indeterminate", length=100)
-        self.barra.pack(side="right")
         self.tick_id = root.after(35, self._consultar)
         self._cambiar_tarea()
         self.cargar_ejemplo()
@@ -220,11 +226,43 @@ class Laboratorio:
         e.theme_use("clam")
         e.configure(".", background=FONDO, foreground=TINTA, font=(SANS, 11))
         e.configure("TNotebook", background=FONDO, borderwidth=0)
-        e.configure("TNotebook.Tab", padding=(10, 7), background="#e7eaf7")
-        e.map("TNotebook.Tab", background=[("selected", BLANCO)], foreground=[("selected", AZUL_OSCURO)])
-        e.configure("TButton", padding=(8, 5))
-        e.configure("Accent.TButton", background=AZUL_OSCURO, foreground=BLANCO)
-        e.map("Accent.TButton", background=[("disabled", "#9098bc"), ("active", AZUL)])
+        e.configure("TNotebook.Tab", padding=(10, 7), background="#e7eaf7", foreground=MUTED,
+                    bordercolor=BORDE, lightcolor="#e7eaf7")
+        # Pestaña activa: blanca, con texto azul y filo superior de acento; las demás se aclaran al pasar.
+        e.map("TNotebook.Tab",
+              background=[("selected", BLANCO), ("active", LAVANDA_CLARA)],
+              foreground=[("selected", AZUL_OSCURO), ("active", TINTA)],
+              lightcolor=[("selected", AZUL)],
+              expand=[("selected", (1, 2, 1, 0))])
+        plano = {"bordercolor": BORDE, "lightcolor": BLANCO, "darkcolor": BLANCO, "focuscolor": AZUL}
+        e.configure("TButton", padding=(8, 5), background=BLANCO, **plano)
+        e.map("TButton",
+              background=[("disabled", FONDO), ("pressed", LAVANDA), ("active", LAVANDA_CLARA)],
+              foreground=[("disabled", "#9aa1b5")],
+              bordercolor=[("focus", AZUL), ("active", "#b9c0e0")],
+              lightcolor=[("pressed", LAVANDA), ("active", LAVANDA_CLARA)],
+              darkcolor=[("pressed", LAVANDA), ("active", LAVANDA_CLARA)])
+        e.configure("Accent.TButton", background=AZUL_OSCURO, foreground=BLANCO,
+                    bordercolor=AZUL_OSCURO, lightcolor=AZUL_OSCURO, darkcolor=AZUL_OSCURO,
+                    focuscolor=BLANCO)
+        e.map("Accent.TButton",
+              background=[("disabled", "#9098bc"), ("pressed", AZUL_OSCURO), ("active", AZUL)],
+              foreground=[("disabled", "#eef0fb")],
+              bordercolor=[("active", AZUL)],
+              lightcolor=[("active", AZUL)], darkcolor=[("active", AZUL)])
+        campo = {"fieldbackground": BLANCO, "background": BLANCO, "bordercolor": BORDE,
+                 "lightcolor": BLANCO, "darkcolor": BLANCO, "arrowcolor": AZUL_OSCURO,
+                 "selectbackground": LAVANDA, "selectforeground": TINTA, "padding": (6, 3)}
+        for estilo in ("TCombobox", "TSpinbox", "TEntry"):
+            e.configure(estilo, **campo)
+            e.map(estilo, fieldbackground=[("readonly", BLANCO)], bordercolor=[("focus", AZUL)],
+                  lightcolor=[("focus", AZUL)], background=[("active", LAVANDA_CLARA)])
+        self.root.option_add("*TCombobox*Listbox.background", BLANCO)
+        self.root.option_add("*TCombobox*Listbox.selectBackground", LAVANDA)
+        self.root.option_add("*TCombobox*Listbox.selectForeground", TINTA)
+        e.configure("Horizontal.TProgressbar", troughcolor=FONDO, background=AZUL,
+                    bordercolor=FONDO, lightcolor=AZUL, darkcolor=AZUL, thickness=6)
+        e.configure("Hint.TLabel", foreground=MUTED, font=(SANS, 10))
         e.configure("Treeview", rowheight=28, background=BLANCO, fieldbackground=BLANCO)
         e.configure("Treeview.Heading", background="#e7eaf7", font=(SANS, 10, "bold"))
         e.configure("Section.TLabel", font=(SANS, 15, "bold"), foreground=AZUL_OSCURO)
@@ -240,7 +278,7 @@ class Laboratorio:
         wrap.pack(fill="both", expand=True)
         t = tk.Text(wrap, height=filas, wrap="word", padx=10, pady=7,
                     font=(MONO if mono else SANS, 11), fg=TINTA, bg=BLANCO,
-                    highlightthickness=1, highlightbackground=BORDE, relief="flat")
+                    highlightthickness=1, highlightbackground=BORDE, highlightcolor=AZUL, relief="flat")
         scroll = ttk.Scrollbar(wrap, orient="vertical", command=t.yview)
         t.configure(yscrollcommand=scroll.set)
         scroll.pack(side="right", fill="y")
@@ -250,7 +288,8 @@ class Laboratorio:
     @staticmethod
     def _combo(parent, var, valores, width, callback):
         w = ttk.Combobox(parent, textvariable=var, values=valores, width=width, state="readonly")
-        w.bind("<<ComboboxSelected>>", lambda _e: callback())
+        # Sin el texto resaltado que deja la selección en un combo de sólo lectura.
+        w.bind("<<ComboboxSelected>>", lambda _e: (w.selection_clear(), callback()))
         return w
 
     def _aplicaciones(self):
@@ -260,30 +299,44 @@ class Laboratorio:
         linea.pack(fill="x", pady=(8, 4))
         self.tarea = tk.StringVar(value=next(iter(MODELOS)))
         self.modelo = tk.StringVar()
-        self._combo(linea, self.tarea, list(MODELOS), 30, self._cambiar_tarea).pack(side="left")
-        self.sel_modelo = self._combo(linea, self.modelo, (), 28, self._opciones)
+        ayuda(self._combo(linea, self.tarea, list(MODELOS), 30, self._cambiar_tarea),
+              "Qué quieres que haga el modelo con tu texto.").pack(side="left")
+        self.sel_modelo = ayuda(self._combo(linea, self.modelo, (), 28, self._opciones),
+                                "Pesos ya entrenados que se cargan al ejecutar. No se entrena nada.")
         self.sel_modelo.pack(side="left", padx=9)
         self.extra = ttk.Frame(linea)
         ttk.Label(self.extra, text="Máx. nuevos").pack(side="left", padx=(0, 5))
         self.pasos = tk.IntVar(value=6)
-        ttk.Spinbox(self.extra, from_=1, to=12, width=4, textvariable=self.pasos).pack(side="left")
+        ayuda(ttk.Spinbox(self.extra, from_=1, to=12, width=4, textvariable=self.pasos),
+              "Tokens nuevos como máximo (1 a 12). La generación se detiene antes si sale <EOS>.").pack(side="left")
         self.ayuda = tk.StringVar()
         ttk.Label(f, textvariable=self.ayuda, wraplength=790, foreground=MUTED).pack(anchor="w")
         self.entrada = tk.Text(f, height=3, wrap="word", padx=10, pady=7,
                               font=(SANS, 13), bg=BLANCO, fg=TINTA,
-                              highlightthickness=1, highlightbackground=BORDE, relief="flat",
-                              undo=True)
+                              highlightthickness=1, highlightbackground=BORDE, highlightcolor=AZUL,
+                              relief="flat", undo=True, insertbackground=AZUL_OSCURO)
         self.entrada.pack(fill="x", pady=7)
+        # Ctrl+Enter (⌘+Enter en macOS) ejecuta y Esc cancela, sin salir del cuadro de texto.
+        tecla = "Command" if sys.platform == "darwin" else "Control"
+        self.entrada.bind(f"<{tecla}-Return>", lambda _e: (self.iniciar(), "break")[1])
+        self.entrada.bind("<Escape>", lambda _e: self.cancelar())
         cmds = ttk.Frame(f)
         cmds.pack(fill="x", pady=(0, 8))
-        ttk.Button(cmds, text="Cargar ejemplo", command=self.cargar_ejemplo).pack(side="left")
+        ayuda(ttk.Button(cmds, text="Cargar ejemplo", command=self.cargar_ejemplo),
+              "Escribe el ejemplo de la guía para la tarea y el modelo elegidos.").pack(side="left")
         self.boton_ejecutar = ttk.Button(cmds, text="Ejecutar", command=self.iniciar, style="Accent.TButton")
-        self.boton_ejecutar.pack(side="left", padx=6)
+        ayuda(self.boton_ejecutar, "Calcula en la CPU con los pesos locales.").pack(side="left", padx=6)
         self.boton_cancelar = ttk.Button(cmds, text="Cancelar", command=self.cancelar, state="disabled")
-        self.boton_cancelar.pack(side="left")
-        ttk.Button(cmds, text="Limpiar", command=self.limpiar).pack(side="left", padx=6)
-        ttk.Button(cmds, text="Exportar JSON", command=self._dialogo_exportar).pack(side="right")
-        ttk.Button(cmds, text="Ver código y procedencia", command=self.procedencia).pack(side="right", padx=6)
+        ayuda(self.boton_cancelar, "Detiene el cálculo al terminar el paso actual; "
+                                   "el resultado anterior se conserva.").pack(side="left")
+        ayuda(ttk.Button(cmds, text="Limpiar", command=self.limpiar),
+              "Borra la entrada y el resultado.").pack(side="left", padx=6)
+        ttk.Label(cmds, text=("⌘" if sys.platform == "darwin" else "Ctrl") + "+Enter ejecuta · Esc cancela",
+                  style="Hint.TLabel").pack(side="left", padx=(4, 0))
+        ayuda(ttk.Button(cmds, text="Exportar JSON", command=self._dialogo_exportar),
+              "Guarda el último resultado, con su procedencia, en un archivo JSON UTF-8.").pack(side="right")
+        ayuda(ttk.Button(cmds, text="Ver código y procedencia", command=self.procedencia),
+              "Checkpoint, SHA-256, código y cuaderno que produjeron el resultado.").pack(side="right", padx=6)
         enlaces(f,self,"Guía S13 · cap. 2 y §§6.1, 6.5",video="01",notebook="01_aplicaciones",
                 codigo="02_CODIGO/lab_pln/inferencia.py")
         self.resultados = self._texto(f, 11)
@@ -329,6 +382,7 @@ class Laboratorio:
         self.estado.set("Preparando cálculo…")
         self.boton_ejecutar.state(["disabled"])
         self.boton_cancelar.state(["!disabled"])
+        self.barra.pack(side="right")
         self.barra.start(12)
         self.destino = destino
         self.trabajador = Thread(target=self._worker, args=(self.cola, funcion, evento), daemon=True)
@@ -362,6 +416,7 @@ class Laboratorio:
                 self.destino = None
                 self.trabajador = self.evento = None
                 self.barra.stop()
+                self.barra.pack_forget()
                 self.boton_ejecutar.state(["!disabled"])
                 self.boton_cancelar.state(["disabled"])
                 if cancelado:
@@ -435,10 +490,26 @@ class Laboratorio:
             self.gpt = r
             self.modo_at.set(MODO_FORWARD)
             self._poner_traza(r["atencion"] | {"meta": r["meta"]})
-        res.extend(f"• {p['token']}   {p['valor']:.4f}" +
-                   (f"  (logit {p['logit']:.4f})" if "logit" in p else "") for p in r["salida"])
+        primera = len(res) + 1
+        # Las masas softmax (0–1) se acompañan de una barra; los cosenos pueden ser negativos y no.
+        barras = all(0 <= p["valor"] <= 1 for p in r["salida"]) and r["tarea"] != "Similitud léxica"
+        ancho = max(len(p["token"]) for p in r["salida"])
+        for p in r["salida"]:
+            barra = "█" * round(20 * p["valor"]) + "░" * (20 - round(20 * p["valor"])) + "  " if barras else ""
+            res.append(f"• {p['token']:<{ancho}}   {barra}{p['valor']:.4f}" +
+                       (f"  (logit {p['logit']:.4f})" if "logit" in p else ""))
         res.extend(["", r["unidad"], r["limite"]])
         _rellenar(self.resultados, "\n".join(res))
+        self.resultados.tag_configure("dato", font=(MONO, 11))
+        self.resultados.tag_configure("barra", foreground=AZUL)
+        self.resultados.tag_configure("mayor", foreground=AZUL_OSCURO, font=(MONO, 11, "bold"))
+        mayor = max(range(len(r["salida"])), key=lambda i: r["salida"][i]["valor"])
+        for i in range(len(r["salida"])):
+            linea = primera + i
+            self.resultados.tag_add("mayor" if i == mayor else "dato", f"{linea}.0", f"{linea}.end")
+            if barras:
+                inicio = 2 + ancho + 3
+                self.resultados.tag_add("barra", f"{linea}.{inicio}", f"{linea}.{inicio + 20}")
         self.resultados.tag_configure("encabezado", foreground=AZUL_OSCURO, font=(SANS, 13, "bold"))
         self.resultados.tag_add("encabezado", "1.0", "1.end")
         if "clase" in r or "generados" in r:
@@ -699,7 +770,8 @@ VARIANTES
             ("Ruta de estudio", "00_EMPIEZA_AQUI.svg"),
             ("Referencias", "08_FUENTES/REFERENCIAS.md"),
         ]:
-            ttk.Button(inicial, text=label, command=lambda r=ruta: self._recurso(r)).pack(side="left", padx=(0, 7))
+            ayuda(ttk.Button(inicial, text=label, command=lambda r=ruta: self._recurso(r)),
+                  "Abre " + ruta).pack(side="left", padx=(0, 7))
         for (nom, path) in [("01 · Aplicaciones", "01_aplicaciones"), ("02 · Atención", "02_atencion"),
                             ("03 · MiniGPT", "03_mini_gpt")]:
             ttk.Button(inicial, text="Notebook " + nom, command=lambda p=path: self._recurso(
@@ -711,15 +783,17 @@ VARIANTES
             ("Inventario histórico","02_INVENTARIO_ARQUITECTURAS.svg"),
             ("Guía por escena","01_COBERTURA_GUIA_VIDEOS.svg"),
         ]:
-            ttk.Button(extra,text=titulo,command=lambda r=ruta:self._recurso(r)).pack(side="left",padx=(0,7))
+            ayuda(ttk.Button(extra,text=titulo,command=lambda r=ruta:self._recurso(r)),
+                  "Abre "+ruta).pack(side="left",padx=(0,7))
         for numero, tema in VIDEOS:
             fila = ttk.Frame(f)
             fila.pack(fill="x", pady=4)
             ttk.Label(fila, text=f"{numero}   {tema}", width=55, wraplength=420,
                       justify="left").pack(side="left")
             for nom, basename in (("Video", "video_final.mp4"), ("Notas", "notas.pdf"), ("Subtítulos", "subtitulos.srt")):
-                ttk.Button(fila, text=nom, command=lambda r=f"05_VIDEOS/{numero}/{basename}":
-                           self._recurso(r)).pack(side="left", padx=3)
+                ruta = f"05_VIDEOS/{numero}/{basename}"
+                ayuda(ttk.Button(fila, text=nom, command=lambda r=ruta: self._recurso(r)),
+                      "Abre " + ruta).pack(side="left", padx=3)
         ttk.Button(f, text="Foro · Ventajas de la atención frente a RNN",
                    command=lambda: self._recurso("FORO.md")).pack(anchor="w", pady=6)
         ttk.Button(f, text="Artículo original (web)",
