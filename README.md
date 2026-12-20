@@ -16,7 +16,7 @@ El número de arriba identifica esta copia. La versión adquiere carácter ofici
 
 Clona o descarga el repositorio completo. Si lo descargaste como ZIP, extráelo primero. Abre una terminal en la carpeta que contiene este README, el archivo requirements.txt y la carpeta 02_CODIGO. No muevas por separado el lanzador ni las carpetas numeradas.
 
-Usa **CPython 3.14 de 64 bits con Tcl/Tk** y un escritorio gráfico. En Windows, conserva el componente Tcl/Tk al instalar Python. En macOS, usa el instalador de [python.org](https://www.python.org/downloads/macos/), que ya incluye Tcl/Tk. En Linux, si el intérprete no tiene Tk, instala el soporte Tcl/Tk de esa misma distribución de Python. Tkinter no se instala con pip.
+Usa **CPython 3.14 de 64 bits con Tcl/Tk** y un escritorio gráfico. En Windows, conserva el componente Tcl/Tk al instalar Python. En macOS (Apple Silicon, macOS 14 o posterior), usa el instalador de [python.org](https://www.python.org/downloads/macos/), que ya incluye Tcl/Tk. En Linux, si el intérprete no tiene Tk, instala el soporte Tcl/Tk de esa misma distribución de Python. Tkinter no se instala con pip.
 
 La versión 1.0.0 se verificó en Ubuntu 22.04 x86-64 con Tk 8.6 y 9. La ejecución nativa en Windows y macOS queda pendiente de comprobación.
 
@@ -29,9 +29,9 @@ python3.14 -m venv .venv
 .venv/bin/python 02_CODIGO/abrir_laboratorio.py
 ```
 
-### macOS · Terminal
+### macOS · Terminal (Apple Silicon)
 
-Sirve para Apple Silicon (M1–M4) e Intel. `requirements.txt` elige la rueda de PyTorch adecuada para Mac.
+Sirve para Mac con Apple Silicon (M1 o posterior) y macOS 14 o posterior. Para CPython 3.14, PyTorch 2.14.1 solo publica ruedas macOS ARM64 desde macOS 14; `requirements.txt` instala esa rueda de PyPI.
 
 ```bash
 python3.14 -m venv .venv
@@ -42,6 +42,8 @@ python3.14 -m venv .venv
 
 Si `python3.14` no existe, instala Python 3.14 desde python.org y abre una terminal nueva. Si usas Homebrew, instala también su soporte de Tk (`brew install python-tk@3.14`); sin él, `-m tkinter` falla con `No module named '_tkinter'`. La primera vez que el laboratorio abre un PDF o un video, macOS puede pedir permiso para la carpeta Documentos o Descargas.
 
+**Mac con procesador Intel.** No existe una rueda de PyTorch 2.14.1 para macOS x86-64 con CPython 3.14, así que esta versión no se puede instalar de forma nativa en esos equipos y no hay una alternativa comprobada. Usa un equipo con Linux, Windows o un Mac con Apple Silicon. Si `pip` responde `No matching distribution found for torch`, la causa es esta.
+
 ### Windows · PowerShell
 
 ```powershell
@@ -51,7 +53,7 @@ py -3.14 -m venv .venv
 .\.venv\Scripts\python.exe 02_CODIGO/abrir_laboratorio.py
 ```
 
-Si `py -3.14` responde que no encuentra esa versión, instala Python 3.14 (64 bits) desde python.org o con `winget install --id Python.Python.3.14 -e`, y abre una PowerShell nueva. Estos comandos llaman directamente a `python.exe`, así que no necesitas activar el entorno ni cambiar la política de ejecución de scripts. En equipos Windows con procesador ARM, PyTorch no publica la rueda CPU para ARM64: usa Python x64 (emulado) o la opción Docker. Con escalado de pantalla de 125 % o más, el laboratorio ajusta su tamaño para que el texto no se vea borroso.
+Si `py -3.14` responde que no encuentra esa versión, instala Python 3.14 (64 bits) desde python.org o con `winget install --id Python.Python.3.14 -e`, y abre una PowerShell nueva. Estos comandos llaman directamente a `python.exe`, así que no necesitas activar el entorno ni cambiar la política de ejecución de scripts. En equipos Windows con procesador ARM, PyTorch no publica la rueda CPU para ARM64: usa Python x64 (emulado); esta combinación no se ha comprobado. Con escalado de pantalla de 125 % o más, el laboratorio declara conciencia de DPI y ajusta la escala de Tk para que el texto no se vea borroso. Para comprobarlo, compara la nitidez del texto con escalado de 100 % y de 150 %, y ejecuta `.\.venv\Scripts\python.exe -m pytest tests/test_escala_windows.py`.
 
 Cierra la ventana de prueba de Tkinter antes de continuar con pip. La instalación necesita conexión a PyPI y al índice CPU de PyTorch. Una vez instaladas las dependencias, los cálculos, las notas y los videos funcionan localmente. El botón **Artículo original (web)** y los enlaces bibliográficos externos sí requieren conexión. No necesitas una GPU ni herramientas de edición.
 

@@ -72,11 +72,10 @@ class Laboratorio:
         root.title("Laboratorio Interactivo de Arquitecturas de Redes Neuronales Profundas — DI105")
         # Con escalado de pantalla (125–200 % en Windows) las fuentes crecen en píxeles;
         # la ventana crece en la misma proporción sin salirse de la pantalla.
-        escala = max(1.0, root.winfo_fpixels("1i") / 96)
-        ancho = min(round(1220 * escala), root.winfo_screenwidth() - 40)
-        alto = min(round(835 * escala), root.winfo_screenheight() - 80)
+        ancho, alto, min_ancho, min_alto = geometria_inicial(
+            root.winfo_fpixels("1i"), root.winfo_screenwidth(), root.winfo_screenheight())
         root.geometry(f"{ancho}x{alto}")
-        root.minsize(min(round(870 * escala), ancho), min(round(620 * escala), alto))
+        root.minsize(min_ancho, min_alto)
         root.configure(bg=FONDO)
         root.protocol("WM_DELETE_WINDOW", self.cerrar)
 
@@ -774,6 +773,14 @@ VARIANTES
         datos = ({"traza": self.inspeccion, "inferencia_asociada": self.gpt if self.modo_at.get() == MODO_FORWARD else None}
                  if atencion else self.salida)
         exportar(nombre, datos, sel if atencion else None)
+
+
+def geometria_inicial(ppp, ancho_pantalla, alto_pantalla):
+    """Tamaño inicial y mínimo de la ventana según los píxeles por pulgada de Tk."""
+    escala = max(1.0, ppp / 96)
+    ancho = min(round(1220 * escala), ancho_pantalla - 40)
+    alto = min(round(835 * escala), alto_pantalla - 80)
+    return ancho, alto, min(round(870 * escala), ancho), min(round(620 * escala), alto)
 
 
 def _nitidez_windows():
