@@ -20,6 +20,22 @@ Usa **CPython 3.14 de 64 bits con Tcl/Tk** y un escritorio gráfico. En Windows,
 
 La versión 1.0.0 se verificó en Ubuntu 22.04 x86-64 con Tk 8.6 y 9. La ejecución nativa en Windows y macOS queda pendiente de comprobación.
 
+### Opción sin instalar Python · Docker
+
+Si prefieres no instalar Python ni Tcl/Tk, usa [Docker Desktop](https://www.docker.com/products/docker-desktop/) (Windows, macOS o Linux). Desde la carpeta que contiene este README:
+
+```bash
+docker compose up --build
+```
+
+La primera vez descarga e instala las dependencias (unos minutos). Después abre en el navegador <http://localhost:6080/vnc.html?autoconnect=1&resize=scale>: verás la ventana del laboratorio dentro de la página. Para cerrar, usa Ctrl+C en la terminal o `docker compose down`.
+
+**Contraseña.** Cada vez que arranca, el contenedor genera una contraseña nueva y la muestra en la terminal; noVNC la pide al conectar. No se guarda en la imagen ni en Git. Si prefieres fijarla, crea un archivo `.env` (ignorado por Git) con la línea `VNC_PASSWORD=tuclave`. VNC solo usa los primeros 8 caracteres. Los puertos se publican solo en `127.0.0.1`, así que no son accesibles desde otros equipos de la red.
+
+**Qué se puede modificar.** El material del laboratorio (código, datos, pesos, notas y cuadernos originales) se monta en solo lectura. Tus archivos van a la carpeta `trabajo/`, que se crea junto a este README y se conserva al reiniciar o borrar el contenedor: el diálogo **Exportar JSON** abre ahí por defecto, y la primera vez se copian los cuadernos a `trabajo/cuadernos/` para que puedas ejecutarlos y guardarlos.
+
+Los cuadernos también pueden abrirse en el contenedor con `docker compose --profile cuadernos up cuadernos`. JupyterLab queda en <http://localhost:8888>, el enlace con su token aparece en la terminal y abre la copia de `trabajo/cuadernos/`. Los botones de **Material** que abren PDF o MP4 no tienen visor dentro del contenedor: abre esos archivos desde tu equipo, en la misma carpeta.
+
 ### Linux
 
 ```bash

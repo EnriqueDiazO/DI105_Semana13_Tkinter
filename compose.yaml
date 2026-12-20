@@ -1,0 +1,35 @@
+# Uso:
+#   docker compose up --build          → laboratorio en http://localhost:6080/vnc.html?autoconnect=1&resize=scale
+#                                        (la contraseña de la sesión aparece en la terminal)
+#   docker compose --profile cuadernos up cuadernos
+#                                      → JupyterLab en http://localhost:8888 (el enlace con token aparece en la terminal)
+#
+# El repositorio se monta en solo lectura; lo que guardes va a ./trabajo.
+# Para fijar la contraseña VNC, crea un .env (ignorado por Git) con VNC_PASSWORD=...
+x-laboratorio: &laboratorio
+  build: .
+  image: di105-semana13-lab
+  volumes:
+    - type: bind
+      source: .
+      target: /lab
+      read_only: true
+    - type: bind
+      source: ${DI105_TRABAJO:-./trabajo}
+      target: /lab/trabajo   # única carpeta escribible, dentro del repositorio montado
+
+services:
+  laboratorio:
+    <<: *laboratorio
+    environment:
+      VNC_PASSWORD: ${VNC_PASSWORD:-}
+    ports:
+      - "127.0.0.1:6080:6080"
+    shm_size: 256m
+
+  cuadernos:
+    <<: *laboratorio
+    profiles: [cuadernos]
+    ports:
+      - "127.0.0.1:8888:8888"
+    command: ["sh", "-c", "preparar-trabajo && exec python -m jupyterlab --ip=0.0.0.0 --port=8888 --no-browser --ServerApp.root_dir=/lab/trabajo/cuadernos"]
