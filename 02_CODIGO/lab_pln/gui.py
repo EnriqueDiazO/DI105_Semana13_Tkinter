@@ -9,7 +9,7 @@ import tkinter as tk
 from tkinter import filedialog, messagebox, ttk
 import webbrowser
 
-from .componentes import LienzoDesplazable, enlaces, ver
+from .componentes import LienzoDesplazable, MONO, SANS, enlaces, ver
 from .exportacion import exportar
 from .inferencia import (Cancelado, EJEMPLOS, GPT_ENTRENADO, MODELOS,
                          demo_original, didactica, ejecutar)
@@ -18,8 +18,6 @@ from .rutas import RAIZ
 AZUL, AZUL_OSCURO, TINTA = "#4b4dff", "#302ab1", "#101b33"
 FONDO, BORDE, MUTED = "#f3f5fd", "#d8ddec", "#4d5871"
 VERDE, NARANJA, BLANCO = "#2e7d32", "#e0a143", "#ffffff"
-SANS = "Segoe UI" if sys.platform == "win32" else "DejaVu Sans"
-MONO = "Consolas" if sys.platform == "win32" else "DejaVu Sans Mono"
 MODO_MANUAL = "Ejemplo numérico didáctico"
 MODO_ORIGINAL = "Prototipo S13 · sin entrenar"
 MODO_FORWARD = "Último MiniGPT ejecutado"
@@ -72,8 +70,12 @@ class Laboratorio:
         self.cerrado = False
         self._estilo()
         root.title("Laboratorio Interactivo de Arquitecturas de Redes Neuronales Profundas — DI105")
-        root.geometry("1220x835")
-        root.minsize(870, 620)
+        # Con escalado de pantalla (125–200 % en Windows) las fuentes crecen en píxeles;
+        # la ventana crece en la misma proporción sin salirse de la pantalla.
+        ancho, alto, min_ancho, min_alto = geometria_inicial(
+            root.winfo_fpixels("1i"), root.winfo_screenwidth(), root.winfo_screenheight())
+        root.geometry(f"{ancho}x{alto}")
+        root.minsize(min_ancho, min_alto)
         root.configure(bg=FONDO)
         root.protocol("WM_DELETE_WINDOW", self.cerrar)
 
@@ -773,9 +775,32 @@ VARIANTES
         exportar(nombre, datos, sel if atencion else None)
 
 
+def geometria_inicial(ppp, ancho_pantalla, alto_pantalla):
+    """Tamaño inicial y mínimo de la ventana según los píxeles por pulgada de Tk."""
+    escala = max(1.0, ppp / 96)
+    ancho = min(round(1220 * escala), ancho_pantalla - 40)
+    alto = min(round(835 * escala), alto_pantalla - 80)
+    return ancho, alto, min(round(870 * escala), ancho), min(round(620 * escala), alto)
+
+
+def _nitidez_windows():
+    """Evita que Windows escale la ventana como mapa de bits (texto borroso con 125–200 %)."""
+    if sys.platform != "win32":
+        return
+    import ctypes
+    try:
+        ctypes.windll.shcore.SetProcessDpiAwareness(1)
+    except (AttributeError, OSError):
+        try:
+            ctypes.windll.user32.SetProcessDPIAware()
+        except (AttributeError, OSError):
+            pass
+
+
 def main():
     import torch
     torch.set_num_threads(1)
+    _nitidez_windows()
     root = tk.Tk()
     Laboratorio(root)
     root.mainloop()

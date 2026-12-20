@@ -3,7 +3,10 @@ import sys
 import tkinter as tk
 from tkinter import ttk
 
-MONO = "Consolas" if sys.platform == "win32" else "DejaVu Sans Mono"
+# Tipografías del sistema: Segoe/Consolas en Windows, Helvetica Neue/Menlo en macOS
+# y DejaVu en Linux (incluida la imagen Docker).
+SANS, MONO = {"win32": ("Segoe UI", "Consolas"),
+              "darwin": ("Helvetica Neue", "Menlo")}.get(sys.platform, ("DejaVu Sans", "DejaVu Sans Mono"))
 TINTA = "#172440"
 COLORES = {"Q": "#ccdefb", "K": "#fce4bf", "V": "#ceebd9", "A": "#e1d8f8", "Z": "#ceebd9"}
 GUIA = "00_NOTAS/DI105_Semana_13_Guia_Principal.pdf"
@@ -83,8 +86,12 @@ class LienzoDesplazable(ttk.Frame):
         if getattr(e.widget, "winfo_class", lambda: "")() == "Text":
             return
         if str(e.widget).startswith(str(self.c)):
-            sentido = -1 if (getattr(e, "num", None) == 4 or e.delta > 0) else 1
-            self.c.yview_scroll(2 * sentido, "units")
+            num = getattr(e, "num", None)
+            if num not in (4, 5) and not e.delta:
+                return  # macOS envía eventos de trackpad con delta 0: no implican dirección.
+            sentido = -1 if (num == 4 or e.delta > 0) else 1
+            # En macOS cada gesto del trackpad produce muchos eventos pequeños.
+            self.c.yview_scroll((1 if sys.platform == "darwin" else 2) * sentido, "units")
 
 
 def enlaces(parent, app, seccion, *, notas=GUIA, video="03",
