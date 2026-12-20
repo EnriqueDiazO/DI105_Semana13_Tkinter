@@ -1,12 +1,24 @@
 # DI105 · Semana 13 · Laboratorio Tkinter
 
+**Versión del laboratorio · v1.0.0** · [Notas en español e inglés](releases/v1.0.0.md) · [Historial de cambios](CHANGELOG.md) · [Política de versiones](VERSIONADO.md)
+
 Repositorio independiente del laboratorio de Arquitectura de Redes Neuronales Profundas. Incluye la aplicación, sus datos y pesos, la guía principal, las notas, los cuatro cuadernos y los nueve videos con voz y subtítulos. No necesita el repositorio del curso ni las carpetas de otras semanas.
+
+## Qué incluye la versión 1.0.0
+
+Puedes explorar redes densas, convolucionales y recurrentes, seguir la atención paso a paso y generar texto con MiniGPT. Las fórmulas de la interfaz usan notación LaTeX mediante MathText de Matplotlib. No necesitas instalar TeX. La [suite de 35 pruebas](#pruebas-automáticas) comprueba ejemplos del curso y la representación de las fórmulas.
+
+El número de arriba identifica esta copia. La versión adquiere carácter oficial al publicarse en [GitHub Releases](https://github.com/EnriqueDiazO/DI105_Semana13_Tkinter/releases). Para repetir una práctica, conserva la carpeta completa de la misma entrega. La revisión `S13-v1` identifica los pesos de MiniGPT y `DI105-S13/1` identifica el formato de los archivos JSON exportados.
+
+**Fuera de esta versión** quedan [Docker con noVNC](https://github.com/EnriqueDiazO/DI105_Semana13_Tkinter/pull/1), [el soporte propuesto para macOS y los ajustes de escala de Windows](https://github.com/EnriqueDiazO/DI105_Semana13_Tkinter/pull/2), [las validaciones adicionales de datos y pesos](https://github.com/EnriqueDiazO/DI105_Semana13_Tkinter/pull/4) y [el rediseño con ayudas emergentes](https://github.com/EnriqueDiazO/DI105_Semana13_Tkinter/pull/5). Son propuestas en revisión.
 
 ## Instalar y abrir
 
 Clona o descarga el repositorio completo. Si lo descargaste como ZIP, extráelo primero. Abre una terminal en la carpeta que contiene este README, el archivo requirements.txt y la carpeta 02_CODIGO. No muevas por separado el lanzador ni las carpetas numeradas.
 
 Usa **CPython 3.14 de 64 bits con Tcl/Tk** y un escritorio gráfico. En Windows, conserva el componente Tcl/Tk al instalar Python. En Linux, si el intérprete no tiene Tk, instala el soporte Tcl/Tk de esa misma distribución de Python. Tkinter no se instala con pip.
+
+La versión 1.0.0 se verificó en Ubuntu 22.04 x86-64 con Tk 8.6 y 9. La ejecución nativa en Windows y macOS queda pendiente de comprobación.
 
 ### Linux
 
@@ -70,6 +82,21 @@ Consulta la [matriz de controles con minutos y apartados](MATRIZ_CONTROLES_SEMAN
 | Inicio, material y ruta de estudio | [Cuaderno](01_NOTEBOOKS/04_arquitecturas.ipynb) | [PDF](05_VIDEOS/09/notas.pdf) | [2:39](05_VIDEOS/09/video_final.mp4) · [SRT](05_VIDEOS/09/subtitulos.srt) | S13 · recursos enlazados y navegación |
 
 <!-- fin-videoteca -->
+
+## Pruebas automáticas
+
+La carpeta `tests` contiene nueve pruebas de [pytest](https://docs.pytest.org/) sobre tokenización, normalización de la atención, máscara causal e inferencia con los pesos locales. Otras 26 comprueban la detección y el dibujo de fórmulas. Las pruebas funcionan sin entrenar modelos ni acceder a Internet. Desde la raíz, instala las dependencias de desarrollo y ejecuta la suite con estos comandos.
+
+```bash
+.venv/bin/python -m pip install -r requirements-dev.txt
+.venv/bin/python -m pytest
+```
+
+En PowerShell, usa `.\.venv\Scripts\python.exe` en lugar de `.venv/bin/python`. Para añadir una prueba, crea un archivo `tests/test_<tema>.py` con funciones `test_…`. La configuración de `pytest.ini` permite importar `lab_pln`.
+
+## Colaboradores
+
+Gracias a **[Armando Morales (@amc42357)](https://github.com/amc42357)** por convertir ejemplos de clase en [pruebas automáticas de tokenización, atención e inferencia (#3)](https://github.com/EnriqueDiazO/DI105_Semana13_Tkinter/pull/3) y por integrar [fórmulas en notación LaTeX y sus pruebas de dibujo (#6)](https://github.com/EnriqueDiazO/DI105_Semana13_Tkinter/pull/6). Ambas aportaciones forman parte de la versión 1.0.0.
 
 ## Procedencia
 

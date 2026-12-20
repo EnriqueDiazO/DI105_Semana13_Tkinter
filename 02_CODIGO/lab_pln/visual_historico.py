@@ -130,7 +130,7 @@ class Densa(Ficha):
         p=r["params"]
         f=self.limpiar()
         if self.tipo.get()=="Forward":
-            ver(f,"Z₁ = XW₁ + b₁   →   A₁ = ReLU(Z₁)   →   Z₂ = A₁W₂ + b₂   →   P = σ(Z₂)",fuerte=True)
+            ver(f,r"$Z_1 = X W_1 + b_1 \;\rightarrow\; A_1 = \mathrm{ReLU}(Z_1) \;\rightarrow\; Z_2 = A_1 W_2 + b_2 \;\rightarrow\; P = \sigma(Z_2)$",fuerte=True)
             grafo(f,[("X",r["X"][0]),("Z₁ preact.",r["Z1"][0]),("A₁ ReLU",r["A1"][0]),
                      ("Z₂ logit",r["Z2"][0]),("P",r["P"][0])])
             g=ttk.Frame(f)
@@ -139,7 +139,7 @@ class Densa(Ficha):
                 Malla(g,k,p[k])
             ver(f,"Primera neurona oculta: "+productos(r["X"][0],p["W1"][:,0])+f" + {cifra(p['b1'][0])} → {cifra(r['Z1'][0,0])}.")
         else:
-            ver(f,"δ₂ = p − y;  δ₁ = (δ₂ W₂ᵀ) ⊙ 𝟙(Z₁ > 0)   →   ∇W₁ = xᵀδ₁ y ∇W₂ = A₁ᵀδ₂",fuerte=True)
+            ver(f,r"$\delta_2 = p - y;\;\; \delta_1 = (\delta_2 W_2^{\top}) \odot \mathbf{1}(Z_1 > 0) \;\rightarrow\; \nabla W_1 = x^{\top}\delta_1$ y $\nabla W_2 = A_1^{\top}\delta_2$",fuerte=True)
             ver(f,f"BCE = {cifra(r['perdida'])}   ·   δ₂ = {cifra(r['d2'][0,0])}   ·   δ₁ = {vector(r['d1'][0])}.")
             for datos,titulo in ((r["grad"],"Gradientes"),(r["despues"],"Tras una actualización de práctica")):
                 f1=ttk.Frame(f)
@@ -314,7 +314,7 @@ class Estados(Ficha):
             wx,wh,b=num(self.w),num(self.wh),num(self.bias)
             r=h.rnn(nums(self.x),wx,wh,b,num(self.h0))
             f=self.limpiar()
-            ver(f,"aₜ = wₓxₜ + wₕhₜ₋₁ + b   ·   hₜ = tanh(aₜ)",fuerte=True)
+            ver(f,r"$a_t = w_x x_t + w_h h_{t-1} + b \quad\cdot\quad h_t = \tanh(a_t)$",fuerte=True)
             grafo(f,[(f"h{j+1}",[row[-1]]) for j,row in enumerate(r)],w=max(550,72*len(r)))
             p=ttk.Frame(f)
             p.pack(anchor="w")
