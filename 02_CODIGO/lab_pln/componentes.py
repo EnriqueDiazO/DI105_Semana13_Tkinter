@@ -14,6 +14,18 @@ NB = "01_NOTEBOOKS/{}_{}.ipynb"
 
 
 def ver(parent, texto, *, ancho=970, fuerte=False):
+    """Texto de la vista. Las partes entre $…$ se dibujan como fórmulas LaTeX (ver latex.py)."""
+    from . import latex
+
+    if latex.tiene_formula(texto):
+        img = latex.imagen(parent, texto, color="#302ab1" if fuerte else TINTA,
+                           puntos=15 if fuerte else 11, negrita=fuerte)
+        if img is not None:
+            w = ttk.Label(parent, image=img, text=latex.texto_plano(texto), compound="image")
+            w.image = img  # Tk no guarda la referencia: sin esto la imagen desaparece.
+            w.pack(anchor="w", pady=(1, 5))
+            return w
+        texto = latex.texto_plano(texto)
     w = ttk.Label(parent, text=texto, wraplength=ancho, justify="left",
                   style="Section.TLabel" if fuerte else "TLabel")
     w.pack(anchor="w", pady=(1, 5))

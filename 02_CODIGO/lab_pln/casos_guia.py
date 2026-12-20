@@ -171,14 +171,14 @@ def pasos(tr):
         return (clave, formula, ((izq, tr[izq]), (der, tr[der])), tr[clave], "producto", texto)
 
     return [
-        prod("Q", "X", "W_Q", "Q = X W_Q", "Cada posición prepara una consulta."),
-        prod("K", "X", "W_K", "K = X W_K", "Cada posición prepara una clave para ser comparada."),
-        prod("V", "X", "W_V", "V = X W_V", "Se proyecta el contenido que otras posiciones recibirán."),
-        ("P", "P = Q Kᵀ", (("Q", tr["Q"]), ("Kᵀ", tr["K"].T)), tr["P"], "producto",
+        prod("Q", "X", "W_Q", r"$Q = X\,W_Q$", "Cada posición prepara una consulta."),
+        prod("K", "X", "W_K", r"$K = X\,W_K$", "Cada posición prepara una clave para ser comparada."),
+        prod("V", "X", "W_V", r"$V = X\,W_V$", "Se proyecta el contenido que otras posiciones recibirán."),
+        ("P", r"$P = Q\,K^{\top}$", (("Q", tr["Q"]), ("Kᵀ", tr["K"].T)), tr["P"], "producto",
          "Una fila de Q contra una columna de Kᵀ: consulta i y clave j."),
-        ("S", "S = P / √d_k", (("P", tr["P"]),), tr["S"], "escala",
+        ("S", r"$S = P\,/\,\sqrt{d_k}$", (("P", tr["P"]),), tr["S"], "escala",
          "El divisor depende del ancho de las claves, no del número de tokens."),
-        ("A", "A = softmax por fila de S + M", (("S", tr["S"]), ("M", tr["M"])), tr["A"], "softmax",
+        ("A", r"$A = \mathrm{softmax}_{\mathrm{fila}}(S + M)$", (("S", tr["S"]), ("M", tr["M"])), tr["A"], "softmax",
          "La máscara excluye claves y el denominador sólo suma la fila actual."),
-        prod("Z", "A", "V", "Z = A V", "La fila reparte su masa entre valores; conserva el ancho d_v."),
+        prod("Z", "A", "V", r"$Z = A\,V$", "La fila reparte su masa entre valores; conserva el ancho d_v."),
     ]
