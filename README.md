@@ -46,6 +46,16 @@ En el laboratorio, abre **PLN → Aplicaciones de PLN**, conserva **Clasificaci�
 
 Las rutas se resuelven desde la carpeta del repositorio, no desde una ruta de usuario. Si en una nota o video se habla de la «raíz extraída», se refiere a esta carpeta. Las notas históricas se conservan como lecturas de referencia. Los archivos de otras semanas que mencionan no forman parte de esta instalación, salvo los recursos reutilizados que ya están incluidos. Para repetir las prácticas de esta versión, usa los [cuadernos y mapas enlazados abajo](#esquemas-de-inicio).
 
+### Fórmulas con teclado y voz
+
+Cada fórmula de la interfaz tiene una descripción verbal en español. Por ejemplo, la normalización de capa se describe como «y igual a gamma elemento a elemento por la fracción con numerador x menos mu y denominador la raíz cuadrada de sigma al cuadrado más épsilon, fin de la raíz, fin de la fracción, más beta».
+
+- Usa **Tab** para llegar a una fórmula. El recuadro indica el foco y la barra de estado muestra la descripción.
+- **Intro**, **espacio** o **F2** la leen con la voz del sistema: `say` en macOS, System.Speech en Windows y `spd-say` o `espeak-ng` en Linux. Si no hay ninguna voz, la descripción se copia al portapapeles.
+- **Ctrl+C** (⌘C en macOS) copia la descripción. El botón derecho o **Mayús+F10** ofrecen también copiar el LaTeX.
+
+Tk 8.6 y 9.0 no exponen el contenido de sus ventanas a los lectores de pantalla. Por eso la descripción se ofrece por estas vías, que no dependen de ellos.
+
 ### Visores y cuadernos
 
 Los botones de material usan los visores asociados a cada tipo de archivo. Si no se abre un PDF o MP4, ábrelo desde la videoteca de este README con un lector de PDF o un reproductor compatible con H.264/AAC. Para usar los enlaces de los mapas SVG, abre el archivo SVG directamente en un navegador desde el repositorio descargado.

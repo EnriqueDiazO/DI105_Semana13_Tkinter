@@ -118,7 +118,15 @@ class Laboratorio:
         pie = ttk.Frame(root, padding=(20, 7))
         pie.pack(side="bottom", fill="x", before=self.secciones)
         self.estado = tk.StringVar(value="Listo · CPU local · No se entrena ni se descarga al abrir")
-        ttk.Label(pie, textvariable=self.estado, foreground=MUTED).pack(side="left")
+        ttk.Label(pie, textvariable=self.estado, foreground=MUTED, wraplength=900,
+                  justify="left").pack(side="left")
+        # Fórmulas accesibles (componentes.formula_accesible): la descripción se ve aquí.
+        root.bind_all("<<FormulaEnfocada>>", lambda e: self.estado.set(
+            f"Fórmula: {e.widget.descripcion}  ·  Intro: escuchar  ·  Ctrl+C: copiar"), add="+")
+        root.bind_all("<<FormulaCopiada>>", lambda e: self.estado.set(
+            "Descripción copiada al portapapeles."), add="+")
+        root.bind_all("<<FormulaSinVoz>>", lambda e: self.estado.set(
+            "No hay voz del sistema disponible; la descripción se copió al portapapeles."), add="+")
         self.barra = ttk.Progressbar(pie, mode="indeterminate", length=100)
         self.barra.pack(side="right")
         self.tick_id = root.after(35, self._consultar)

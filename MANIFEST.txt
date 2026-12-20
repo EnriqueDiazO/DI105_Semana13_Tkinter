@@ -45,6 +45,7 @@
 02_CODIGO/lab_pln/historico_ops.py
 02_CODIGO/lab_pln/inferencia.py
 02_CODIGO/lab_pln/latex.py
+02_CODIGO/lab_pln/lectura.py
 02_CODIGO/lab_pln/rutas.py
 02_CODIGO/lab_pln/texto.py
 02_CODIGO/lab_pln/transformer.py
@@ -146,5 +147,6 @@ releases/v1.0.0.md
 requirements-dev.txt
 requirements.txt
 tests/test_latex.py
+tests/test_lectura.py
 tests/test_modelos.py
 tests/test_texto.py
