@@ -252,9 +252,9 @@ class Etapas:
         if self.modo == "cabezas":
             m = self.multi
             self.etapas += [
-                ("C", "C = [Z₁ | Z₂]", (("Z₁",m["cabezas"][0]["Z"]), ("Z₂",m["cabezas"][1]["Z"])),
+                ("C", r"$C = [\,Z_1 \mid Z_2\,]$", (("Z₁",m["cabezas"][0]["Z"]), ("Z₂",m["cabezas"][1]["Z"])),
                  m["C"], "unir", "Cada fila conserva las dos salidas, una a continuación de la otra."),
-                ("O", "O = C W_O", (("C",m["C"]),("W_O",m["W_O"])),m["O"], "producto",
+                ("O", r"$O = C\,W_O$", (("C",m["C"]),("W_O",m["W_O"])),m["O"], "producto",
                  "W_O mezcla características de ambas cabezas, no tokens adicionales.")]
         self.idx = min(self.idx, len(self.etapas)-1)
         self.dibujar()
@@ -299,7 +299,7 @@ class Etapas:
                        command=lambda j=j: (self.pause(),self.ir(j))).pack(side="left", padx=(0,3))
         nombre, formula, entradas, resultado, op, frase = self.etapas[self.idx]
         if nombre == "S" and self.tr["escala"] == 1.0 and self.tr["Q"].shape[1] != 1:
-            formula = "S = P (sin escalado en este contraste)"
+            formula = r"$S = P$ (sin escalado en este contraste)"
         ver(self.construccion, f"{self.idx+1} de {len(self.etapas)}  ·  {formula}", fuerte=True)
         ver(self.construccion, frase)
         fila = ttk.Frame(self.construccion)
