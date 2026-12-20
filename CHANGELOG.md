@@ -2,6 +2,14 @@
 
 Este archivo reúne los cambios que afectan al uso del laboratorio DI105. Seguimos la [política de versionado semántico](VERSIONADO.md). Las fechas oficiales y los archivos descargables se consultan en [GitHub Releases](https://github.com/EnriqueDiazO/DI105_Semana13_Tkinter/releases).
 
+## Sin publicar
+
+Cambios propuestos que aún no forman parte de una versión publicada. Se mueven a «Funciones disponibles» de la versión que corresponda cuando se integren.
+
+### Propuestas en revisión
+
+- [#4](https://github.com/EnriqueDiazO/DI105_Semana13_Tkinter/pull/4) · Validación de pesos, vocabularios, corpus y entradas con mensajes que nombran el archivo y cómo recuperarlo, y protección contra sobrescribir los pesos publicados. Impacto: menor, candidata a `1.1.0` según la hoja de ruta; no cambia los pesos `S13-v1` ni el esquema `DI105-S13/1`.
+
 ## 1.0.0
 
 Primera versión del laboratorio independiente de la Semana 13. La [base auditada del código y los materiales](https://github.com/EnriqueDiazO/DI105_Semana13_Tkinter/commit/9e3b792069f2ff633de5b3d9a499a7de972a637a) incluye las contribuciones #3 y #6.

@@ -49,6 +49,7 @@
 02_CODIGO/lab_pln/texto.py
 02_CODIGO/lab_pln/transformer.py
 02_CODIGO/lab_pln/traza_guia.py
+02_CODIGO/lab_pln/validacion.py
 02_CODIGO/lab_pln/visual_atencion.py
 02_CODIGO/lab_pln/visual_historico.py
 02_CODIGO/lab_pln/visual_transformer.py
@@ -148,3 +149,4 @@ requirements.txt
 tests/test_latex.py
 tests/test_modelos.py
 tests/test_texto.py
+tests/test_validacion.py
