@@ -11,7 +11,6 @@ import tkinter as tk
 MARGEN = 12
 ANCHO_LECTURA = 1100  # Más allá de esto una línea de texto se lee mal.
 _TEXTOS = ("TLabel", "Label")
-_original = {}   # etiqueta -> wraplength con que la creó la vista
 _flujo = {}      # marco -> (hijos en orden de empaquetado, opciones de pack, fill original)
 
 
@@ -19,6 +18,21 @@ def activar(root):
     """Se llama una vez: cubre también las vistas que se montan o rehacen después."""
     for clase in ("TFrame", "Frame", "TLabelframe", "Labelframe"):
         root.bind_class(clase, "<Configure>", _al_cambiar, add="+")
+        root.bind_class(clase, "<Destroy>", _al_destruir, add="+")
+
+
+def _al_destruir(evento):
+    """Libera el estado de un marco destruido para no retener widgets muertos."""
+    _flujo.pop(evento.widget, None)
+
+
+def _pixeles(w, valor):
+    """Convierte una dimensión de Tk a píxeles.
+
+    Tk 8.6 devuelve las dimensiones como ``_tkinter.Tcl_Obj`` y admite unidades
+    («2c», «1i»), así que ``int()`` no sirve; ``winfo_pixels`` acepta ambas.
+    """
+    return w.winfo_pixels(str(valor or 0))
 
 
 def _al_cambiar(evento):
@@ -51,10 +65,9 @@ def _ajustar_textos(marco):
     for hijo in marco.pack_slaves():
         if hijo.winfo_class() not in _TEXTOS or hijo.pack_info().get("side") not in ("top", None):
             continue
-        actual = int(str(hijo.cget("wraplength")) or 0)
+        actual = _pixeles(hijo, hijo.cget("wraplength"))
         if not actual:
             continue
-        _original.setdefault(hijo, actual)
         nuevo = max(240, min(disponible, ANCHO_LECTURA))
         if abs(nuevo - actual) > 8:
             hijo.configure(wraplength=nuevo)
@@ -148,7 +161,7 @@ def _colocar(marco, hijos, infos):
         x += int(izq) + w + int(der)
         alto_fila = max(alto_fila, a)
     alto = y + alto_fila
-    if int(marco.cget("height") or 0) != alto:
+    if _pixeles(marco, marco.cget("height")) != alto:
         marco.configure(height=alto)
 
 
@@ -164,6 +177,7 @@ def pestanas(notebook, relleno=(10, 7), minimo=3):
     from tkinter import font as tkfont, ttk
 
     estilo = ttk.Style(notebook)
+    _cuadernos[:] = [nb for nb in _cuadernos if nb.winfo_exists()]
     _cuadernos.append(notebook)
     base = tkfont.Font(font=estilo.lookup(".", "font")).actual()
 
