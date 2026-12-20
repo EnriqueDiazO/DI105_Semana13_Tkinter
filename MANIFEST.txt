@@ -145,6 +145,7 @@ pytest.ini
 releases/v1.0.0.md
 requirements-dev.txt
 requirements.txt
+tests/test_escala_windows.py
 tests/test_latex.py
 tests/test_modelos.py
 tests/test_texto.py

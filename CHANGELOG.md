@@ -2,6 +2,14 @@
 
 Este archivo reúne los cambios que afectan al uso del laboratorio DI105. Seguimos la [política de versionado semántico](VERSIONADO.md). Las fechas oficiales y los archivos descargables se consultan en [GitHub Releases](https://github.com/EnriqueDiazO/DI105_Semana13_Tkinter/releases).
 
+## Sin publicar
+
+Cambios propuestos que aún no forman parte de una versión publicada. Se mueven a «Funciones disponibles» de la versión que corresponda cuando se integren.
+
+### Propuestas en revisión
+
+- [#2](https://github.com/EnriqueDiazO/DI105_Semana13_Tkinter/pull/2) · Instalación en macOS con Apple Silicon (macOS 14 o posterior) y texto nítido con escalado de pantalla en Windows. Mac Intel queda documentado como no soportado. Impacto: menor, candidata a `1.1.0` según la hoja de ruta.
+
 ## 1.0.0
 
 Primera versión del laboratorio independiente de la Semana 13. La [base auditada del código y los materiales](https://github.com/EnriqueDiazO/DI105_Semana13_Tkinter/commit/9e3b792069f2ff633de5b3d9a499a7de972a637a) incluye las contribuciones #3 y #6.
