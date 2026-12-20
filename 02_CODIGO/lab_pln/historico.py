@@ -58,7 +58,7 @@ def _cargar(ruta):
 def _clasificador(ruta):
     datos = _cargar(ruta)
     red = ClasificadorTexto(datos)
-    red.load_state_dict(datos["pesos"])
+    validacion.cargar_estado(red, datos["pesos"], ruta.name)
     return red.eval(), datos
 
 

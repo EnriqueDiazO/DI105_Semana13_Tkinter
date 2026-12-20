@@ -100,7 +100,7 @@ def _gpt(entrenado):
         torch.manual_seed(obj["semilla"])
         red = MiniGPT(Config(**obj["config"]))
     if entrenado:
-        red.load_state_dict(obj["pesos"])
+        validacion.cargar_estado(red, obj["pesos"], GPT.name)
     return red.eval(), obj
 
 
