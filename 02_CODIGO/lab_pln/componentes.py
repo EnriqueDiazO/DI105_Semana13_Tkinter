@@ -21,11 +21,84 @@ def ver(parent, texto, *, ancho=970, fuerte=False):
             w = ttk.Label(parent, image=img, text=latex.texto_plano(texto), compound="image")
             w.image = img  # Tk no guarda la referencia: sin esto la imagen desaparece.
             w.pack(anchor="w", pady=(1, 5))
-            return w
-        texto = latex.texto_plano(texto)
+            return formula_accesible(w, texto)
+        w = ttk.Label(parent, text=latex.texto_plano(texto), wraplength=ancho, justify="left",
+                      style="Section.TLabel" if fuerte else "TLabel")
+        w.pack(anchor="w", pady=(1, 5))
+        return formula_accesible(w, texto)
     w = ttk.Label(parent, text=texto, wraplength=ancho, justify="left",
                   style="Section.TLabel" if fuerte else "TLabel")
     w.pack(anchor="w", pady=(1, 5))
+    return w
+
+
+_COPIAR = ("<Control-c>", "<Command-c>") if sys.platform == "darwin" else ("<Control-c>",)
+_MENU = ("<Button-3>", "<Shift-F10>") + (("<Button-2>",) if sys.platform == "darwin" else ())
+# Acción → secuencias de Tk. Para cambiar un atajo basta con editar esta tabla.
+TECLAS_FORMULA = {
+    "enfocar": ("<FocusIn>",),
+    "desenfocar": ("<FocusOut>",),
+    "clic": ("<Button-1>",),
+    "leer": ("<Return>", "<KP_Enter>", "<space>", "<F2>"),
+    "copiar": _COPIAR,
+    "menu": _MENU,
+}
+
+
+def formula_accesible(w, texto):
+    """Hace que una fórmula se alcance con Tab y se pueda escuchar o copiar.
+
+    Tk no expone sus widgets a los lectores de pantalla; por eso la descripción
+    verbal (lectura.describir) se ofrece con la voz del sistema, el portapapeles
+    y el evento <<FormulaEnfocada>>, que la ventana muestra en la barra de estado.
+    Teclas: Intro, espacio o F2 leen; Ctrl+C (⌘C en macOS) copia; Mayús+F10 o el
+    botón derecho abren el menú.
+    """
+    from . import lectura
+
+    w.descripcion = lectura.describir(texto)
+    w.latex = texto
+    w.configure(takefocus=True, cursor="hand2", padding=2)
+
+    def leer(_e=None):
+        if not lectura.leer(w.descripcion):
+            lectura.copiar(w, w.descripcion)
+            w.event_generate("<<FormulaSinVoz>>")
+        return "break"
+
+    def copiar(_e=None, que="descripcion"):
+        lectura.copiar(w, getattr(w, que))
+        w.event_generate("<<FormulaCopiada>>")
+        return "break"
+
+    menu = tk.Menu(w, tearoff=False)
+    for etiqueta, atajo, orden in (("Leer en voz alta", "Intro", leer),
+                                   ("Copiar descripción", "", copiar),
+                                   ("Copiar LaTeX", "", lambda: copiar(que="latex"))):
+        menu.add_command(label=etiqueta, accelerator=atajo, command=orden)
+
+    def abrir_menu(e):
+        w.focus_set()
+        x = e.x_root if e.x_root else w.winfo_rootx() + 10
+        y = e.y_root if e.y_root else w.winfo_rooty() + w.winfo_height()
+        menu.tk_popup(x, y)
+        return "break"
+
+    def enfocar(_e):
+        w.configure(relief="solid")
+        w.event_generate("<<FormulaEnfocada>>")
+
+    acciones = {
+        "enfocar": enfocar,
+        "desenfocar": lambda _e: w.configure(relief="flat"),
+        "clic": lambda _e: w.focus_set(),
+        "leer": leer,
+        "copiar": copiar,
+        "menu": abrir_menu,
+    }
+    for accion, teclas in TECLAS_FORMULA.items():
+        for tecla in teclas:
+            w.bind(tecla, acciones[accion])
     return w
 
 
