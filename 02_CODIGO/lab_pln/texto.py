@@ -6,7 +6,12 @@ import unicodedata
 MAX_CARACTERES = 10_000
 
 
+RECORTES = ("derecha", "izquierda")
+
+
 def tokenizar(texto):
+    if not isinstance(texto, str):
+        raise ValueError("La entrada debe ser texto.")
     if len(texto) > MAX_CARACTERES:
         raise ValueError(f"El límite de entrada es {MAX_CARACTERES:,} caracteres.")
     tokens = re.findall(r"[^\W\d_]+", unicodedata.normalize("NFC", texto).lower())
@@ -29,6 +34,12 @@ class Entrada:
 
 
 def codificar(texto, vocabulario, maximo, recorte="derecha", inicio=False):
+    if isinstance(maximo, bool) or not isinstance(maximo, int) or maximo < 1:
+        raise ValueError("La longitud máxima debe ser un entero positivo.")
+    if recorte not in RECORTES:
+        raise ValueError("El recorte debe ser «derecha» o «izquierda».")
+    if "<UNK>" not in vocabulario:
+        raise ValueError("El vocabulario no tiene el token <UNK>.")
     palabras = tokenizar(texto)
     if inicio:
         palabras.insert(0, "<BOS>")

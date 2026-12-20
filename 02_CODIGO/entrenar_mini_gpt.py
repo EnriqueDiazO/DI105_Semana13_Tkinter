@@ -8,7 +8,8 @@ import sys
 import torch
 from torch.nn import functional as F
 
-from lab_pln.rutas import CORPUS, huella
+from lab_pln import validacion
+from lab_pln.rutas import CORPUS, GPT, huella
 from lab_pln.texto import tokenizar
 from lab_pln.transformer import Config, MiniGPT
 
@@ -48,7 +49,11 @@ def entrenar(salida):
     torch.set_num_threads(1)
     torch.manual_seed(SEMILLA)
     torch.use_deterministic_algorithms(True)
-    datos = json.loads(CORPUS.read_text(encoding="utf-8"))
+    try:
+        datos = json.loads(CORPUS.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as e:
+        raise SystemExit(f"{CORPUS.name}: JSON inválido en la línea {e.lineno}.") from e
+    validacion.corpus(datos, CORPUS.name)
     palabras = sorted({t for f in datos["train"] for t in tokenizar(f["texto"])})
     vocab = {t: i for i, t in enumerate(["<PAD>", "<UNK>", "<BOS>", "<EOS>"] + palabras)}
     lotes = {k: preparar(datos[k], vocab) for k in ("train", "val", "test")}
@@ -96,4 +101,10 @@ def entrenar(salida):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--salida", type=Path, required=True, help="Carpeta para nuevo checkpoint e informe.")
-    entrenar(p.parse_args().salida)
+    p.add_argument("--sobrescribir", action="store_true",
+                   help="Permite reemplazar los pesos publicados en 06_RESULTADOS.")
+    args = p.parse_args()
+    if (args.salida / GPT.name).resolve() == GPT.resolve() and not args.sobrescribir:
+        p.error("esa carpeta contiene los pesos publicados; usa otra (p. ej. --salida experimentos) "
+                "o añade --sobrescribir si de verdad quieres reemplazarlos.")
+    entrenar(args.salida)
