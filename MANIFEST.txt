@@ -1,3 +1,4 @@
+.dockerignore
 .gitignore
 00_EMPIEZA_AQUI.svg
 00_NOTAS/DI105_Semana_13_Guia_Principal.pdf
@@ -134,6 +135,7 @@
 08_FUENTES/PEDAGOGIA.md
 08_FUENTES/REFERENCIAS.md
 CHANGELOG.md
+Dockerfile
 FORO.md
 LICENSE
 MANIFEST.txt
@@ -141,10 +143,15 @@ MATRIZ_CONTROLES_SEMANA_13.csv
 MATRIZ_CONTROLES_SEMANA_13.html
 README.md
 VERSIONADO.md
+compose.yaml
+docker/iniciar.sh
+docker/preparar-trabajo.sh
 pytest.ini
 releases/v1.0.0.md
 requirements-dev.txt
 requirements.txt
+tests/test_docker.py
 tests/test_latex.py
 tests/test_modelos.py
 tests/test_texto.py
+trabajo/.gitkeep
